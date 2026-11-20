@@ -29,10 +29,6 @@ const routes: RouteType[] = [
     link: '/projects',
     title: 'Software Projects',
   },
-  // }, {
-  //   link: '/writing',
-  //   title: 'Writing',
-  // },
 ];
 
 export interface SocialLinkType {
@@ -60,10 +56,10 @@ const GithubIcon = () => (
 
 const socialLinks: SocialLinkType[] = [
   {
-    url: 'http://github.com/akuttruff',
+    url: 'https://github.com/akuttruff',
     icon: <GithubIcon />,
   }, {
-    url: 'http://twitter.com/amiekuttruff',
+    url: 'https://twitter.com/amiekuttruff',
     icon: <TwitterIcon />,
   }, {
     url: 'https://www.linkedin.com/in/amiekuttruff/',
@@ -88,6 +84,13 @@ const educationDetails: EducationDetailType[] = [
     subject: '— German Studies (2005)',
   },
 ];
+
+export const summary = {
+  paragraphs: [
+    "I'm a senior software engineer working at the intersection of platform engineering and LLM tooling. I've spent the last 12+ years building production platforms including GraphQL schemas, permission systems, and large-scale frontend architecture in TypeScript, React, Ruby, and Java.",
+    "In addition to my work at Zendesk, I like to experiment with open weights architecture. I've been building multi-model coding agents, MCP servers, and software for my personal use in Rust and TypeScript.",
+  ],
+};
 
 export interface MusicDetailsType {
   title: string;
@@ -132,6 +135,43 @@ const talkDetails: TalkDetailType[] = [
   },
 ];
 
+export interface ProjectDetailType {
+  title: string;
+  url: string;
+  /** The language and main tools, in a line of grey after the name. */
+  stack: string;
+  blurb: string;
+}
+
+const projectDetails: ProjectDetailType[] = [
+  {
+    title: 'Weft',
+    url: 'https://github.com/akuttruff/weft',
+    stack: 'Rust, MCP',
+    blurb: 'A terminal coding agent that runs local models in tandem through LM Studio. A planner writes the plan and reviews the diff, a fast worker runs the tool loop, and a small scout answers questions about the code.',
+  }, {
+    title: 'LM Chat',
+    url: 'https://github.com/akuttruff/lm-chat',
+    stack: 'TypeScript, React, MCP',
+    blurb: 'A desktop and mobile web client for LM Studio that lets you chat with local models from your phone over Tailscale. Replies stream in, MCP tool calls appear as cards, memory is opt-in, and everything stays on your own network.',
+  }, {
+    title: 'minimal-mcp-deep-research',
+    url: 'https://github.com/akuttruff/minimal-mcp-deep-research',
+    stack: 'TypeScript, MCP',
+    blurb: 'An MCP server for web research. It searches several queries at once through the Brave Search API, reads the top pages within robots.txt, and hands them to the model as data, with protections against prompt injection and SSRF.',
+  }, {
+    title: 'Whetstone',
+    url: 'https://github.com/akuttruff/whetstone',
+    stack: 'TypeScript, React',
+    blurb: 'Interview practice reviewed by a local model, with coding, practical, design and knowledge tracks in TypeScript, Ruby, Java and Rust. Tests run in a sandbox, and each problem comes with a hint ladder and generated variants.',
+  }, {
+    title: 'Cairn',
+    url: 'https://github.com/akuttruff/cairn',
+    stack: 'TypeScript, React, SQLite',
+    blurb: 'A food, macro and training tracker with USDA FoodData Central lookups and a local-model coach that proposes changes to the training plan.',
+  },
+];
+
 export interface WorkDetailType {
   img: string;
   alt: string;
@@ -157,29 +197,26 @@ const workDetails: WorkDetailType[] = [
     title: 'Senior Software Engineer',
     descriptionItems: [
       <>
-        Works in TypeScript, Java and Ruby on Zendesk&apos;s new
-        {' '}{zd('https://support.zendesk.com/hc/en-us/articles/5914453843994', 'custom objects')}, which let
-        customers model their own data
-      </>,
-      'Developed the GraphQL schema that serves custom objects via the platform data graph, adding end-to-end tests, fixing security issues and speeding up queries',
-      <>
-        Contributed to {zd('https://support.zendesk.com/hc/en-us/articles/4591924111770', 'lookup relationship fields')}
-        , including the type-ahead record picker and its filtering, and extended them to other custom objects and
-        {' '}{zd('https://support.zendesk.com/hc/en-us/articles/10689134053658', 'help center ticket forms')}
+        Co-designed Zendesk&apos;s role-based permission system (RBAC) for custom objects, covering
+        {' '}{zd('https://support.zendesk.com/hc/en-us/articles/6034260247066', 'light agents and contributors')}
+        {' '}and {zd('https://support.zendesk.com/hc/en-us/articles/11599114716570-Announcing-field-level-permissions-for-custom-objects', 'field-level permissions')};
+        {' '}authored the design doc and drove rollout across the platform
       </>,
       <>
-        Helped implement {zd('https://support.zendesk.com/hc/en-us/articles/6034260247066', 'object-level permissions')}
-        {' '}with role-based access control, including access for light agents and contributors
+        Designed the GraphQL schema serving {zd('https://support.zendesk.com/hc/en-us/articles/5914453843994', 'custom objects')}
+        {' '}through the platform data graph in TypeScript, Java, and Ruby
       </>,
       <>
-        Worked on the export tool, account banners and re-export flow for
-        {' '}{zd('https://developer.zendesk.com/documentation/custom-data/custom-objects/migrating/introduction/', 'moving legacy custom objects')}
-        {' '}to the new platform
+        Led migration tooling for {zd('https://developer.zendesk.com/documentation/custom-data/custom-objects/migrating/introduction/', 'moving legacy custom objects')}
+        {' '}to the new platform — export tool, account banners, and re-export flow
       </>,
-      'Co-authored RFCs and design docs for the permissions system, autonumbering and dynamic filtering, and contributed to the shared field-management React component library',
+      <>
+        Built the type-ahead record picker for {zd('https://support.zendesk.com/hc/en-us/articles/4591924111770', 'lookup relationship fields')},
+        {' '}including server-side filtering; fixed security issues and added end-to-end test coverage for the schema
+      </>,
+      'Co-authored RFCs and design docs for autonumbering and dynamic filtering; contributed to the shared field-management React component library used across the platform',
     ],
-  },
-  {
+  }, {
     img: skywardLogo,
     alt: 'Skyward logo',
     companyUrl: 'https://techcrunch.com/2017/02/16/verizon-buys-skyward-a-drone-operations-company/',
@@ -187,9 +224,9 @@ const workDetails: WorkDetailType[] = [
     timeRange: '(July 2018 - August 2021)',
     title: 'Senior Front End Engineer',
     descriptionItems: [
-      'Migrated Skyward Cloud Platform from AngularJS to React/Redux with TypeScript, improving performance and maintainability',
-      'Architected new features with React hooks, Apollo Client, and TypeScript; implemented comprehensive unit and E2E test coverage',
-      'Optimized state management for large-scale data visualizations; established coding standards and CI/CD pipeline improvements'
+      'Led the migration of the Skyward Cloud Platform from AngularJS to React/Redux with TypeScript, improving performance and maintainability for a drone-operations platform at scale',
+      'Architected new features with React hooks, Apollo Client, and TypeScript; optimized state management for large-scale data visualizations and implemented comprehensive unit and E2E test coverage',
+      'Introduced strict TypeScript and improved the CI/CD pipeline, establishing coding standards adopted across the frontend team',
     ],
   }, {
     img: renewLogo,
@@ -199,9 +236,9 @@ const workDetails: WorkDetailType[] = [
     timeRange: '(October 2017 - June 2018)',
     title: 'Software Engineer II',
     descriptionItems: [
-      'Migrated Renew Financial UI from AngularJS to React/Redux with TypeScript; implemented responsive design for mobile and desktop',
-      'Built reusable component library with Storybook; established TypeScript strict mode and comprehensive Jest test coverage',
-      'Optimized build pipeline with Webpack 5, Babel 7, and ESLint; implemented automated E2E testing with Cypress'
+      'Migrated Renew Financial UI from AngularJS to React/Redux with TypeScript, delivering a responsive experience across mobile and desktop',
+      'Built a reusable component library with Storybook, adopted across product teams, and drove adoption of TypeScript strict mode and Jest test coverage',
+      'Optimized the build pipeline and automated E2E testing with Cypress, shortening release cycles',
     ],
   }, {
     img: jamaLogo,
@@ -211,9 +248,9 @@ const workDetails: WorkDetailType[] = [
     timeRange: '(February 2016 - October 2017)',
     title: 'Software Engineer, Mid-Level',
     descriptionItems: [
-      'Refactored Jama legacy codebase from Java/EXT.js to React/Redux with TypeScript; improved performance and maintainability',
-      'Implemented requirements management UI features with React, Redux Toolkit, and TypeScript; established unit test coverage',
-      'Developed autoscaled microservices on AWS ECS with Java and Spring Boot; implemented automated CI/CD pipelines'
+      'Developed autoscaled microservices on AWS ECS with Java and Spring Boot, and built the automated CI/CD pipelines behind them',
+      'Refactored Jama\'s legacy codebase from Java/EXT.js to React/Redux with TypeScript, improving performance and maintainability of the requirements-management product',
+      'Implemented requirements-management UI features and established unit test coverage for the frontend',
     ],
   }, {
     img: littleBirdLogo,
@@ -224,8 +261,8 @@ const workDetails: WorkDetailType[] = [
     title: 'Software Engineer',
     descriptionItems: [
       'Full-stack developer for network graph analysis software: Ruby on Rails backend, Clojure/ClojureScript frontend, React.js UI',
-      'Implemented data visualization features with D3 and Gephi; created automated browser testing framework for QA',
-      'Built full-stack application features with PostgreSQL and MongoDB; established Git workflow and CI/CD practices'
+      'Implemented data visualization features with D3 and Gephi; built a PostgreSQL- and MongoDB-backed feature set for the analysis engine',
+      'Created the team\'s automated browser testing framework and established Git workflow and CI practices',
     ],
   },
 ];
@@ -236,5 +273,6 @@ export {
   educationDetails,
   musicDetails,
   talkDetails,
+  projectDetails,
   workDetails,
 };

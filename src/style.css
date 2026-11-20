@@ -408,3 +408,25 @@ img {
         font-size: 1.5em;
     }
 }
+
+/* The summary atop the Work page: the intro in the descriptions' text. */
+.summary p {
+    margin-top: 1em;
+}
+
+
+/* Selected projects on the Work page: the name as a link, the stack in grey beside it, the blurb under. */
+.selected-projects li + li {
+    margin-top: 0.8em;
+}
+
+.selected-projects .project-stack {
+    margin-left: 0.6em;
+    font-size: 0.85em;
+    color: #888;
+}
+
+.selected-projects .more-projects {
+    font-size: 0.9em;
+    color: #666;
+}
