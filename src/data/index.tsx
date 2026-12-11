@@ -211,8 +211,8 @@ const workDetails: WorkDetailType[] = [
         {' '}to the new platform — export tool, account banners, and re-export flow
       </>,
       <>
-        Built the type-ahead record picker for {zd('https://support.zendesk.com/hc/en-us/articles/4591924111770', 'lookup relationship fields')},
-        {' '}including server-side filtering; fixed security issues and added end-to-end test coverage for the schema
+        Contributed to the type-ahead record picker for {zd('https://support.zendesk.com/hc/en-us/articles/4591924111770', 'lookup relationship fields')},
+        {' '}including its server-side filtering; fixed security issues and added end-to-end test coverage for the schema
       </>,
       'Co-authored RFCs and design docs for autonumbering and dynamic filtering; contributed to the shared field-management React component library used across the platform',
     ],
