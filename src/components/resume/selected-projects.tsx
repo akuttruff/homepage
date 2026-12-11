@@ -19,7 +19,7 @@ const SelectedProjects = ({ projects }: SelectedProjectsProps): React.JSX.Elemen
         ))}
       </ul>
       <p className="more-projects">
-        Screenshots and more on the <Link to="/projects">Software</Link> page.
+        Screenshots and more on the <Link to="/software">Software</Link> page.
       </p>
     </div>
   </div>
