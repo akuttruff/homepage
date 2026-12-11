@@ -19,7 +19,8 @@ const App = (): React.JSX.Element => (
       <Route path="/work" element={<Resume />} />
       <Route path="/home" element={<About />} />
       <Route path="/about" element={<Navigate to="/home" replace />} />
-      <Route path="/projects" element={<Projects />} />
+      <Route path="/software" element={<Projects />} />
+      <Route path="/projects" element={<Navigate to="/software" replace />} />
       <Route path="/talks" element={<TechTalks />} />
       <Route path="/music" element={<Music />} />
       <Route path="/writing" element={<Writing />} />

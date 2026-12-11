@@ -30,7 +30,7 @@ const routes: RouteType[] = [
     link: '/talks',
     title: 'Tech Talks',
   }, {
-    link: '/projects',
+    link: '/software',
     title: 'Software',
   },
 ];
