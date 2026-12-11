@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ClojureVideo, GraphQLVideo } from '../media';
 import {
   jamaLogo,
@@ -17,6 +18,9 @@ export interface RouteType {
 
 const routes: RouteType[] = [
   {
+    link: '/about',
+    title: 'About',
+  }, {
     link: '/work',
     title: 'Work',
   }, {
@@ -27,7 +31,7 @@ const routes: RouteType[] = [
     title: 'Tech Talks',
   }, {
     link: '/projects',
-    title: 'Software Projects',
+    title: 'Software',
   },
 ];
 
@@ -85,10 +89,12 @@ const educationDetails: EducationDetailType[] = [
   },
 ];
 
-export const summary = {
+export const summary: { paragraphs: React.ReactNode[] } = {
   paragraphs: [
     "I'm a senior software engineer working at the intersection of platform engineering and LLM tooling. I've spent the last 12+ years building production platforms including GraphQL schemas, permission systems, and large-scale frontend architecture in TypeScript, React, Ruby, and Java.",
-    "In addition to my work at Zendesk, I like to experiment with open weights architecture. I've been building multi-model coding agents, MCP servers, and software for my personal use in Rust and TypeScript.",
+    <>
+      In addition to my work at <Link to="/work">Zendesk</Link>, I like to experiment with open weights architecture. I&apos;ve been building multi-model coding agents, MCP servers, and software for my personal use in Rust and TypeScript.
+    </>,
   ],
 };
 
