@@ -93,7 +93,8 @@ export const summary: { paragraphs: React.ReactNode[] } = {
   paragraphs: [
     "I'm a senior software engineer working at the intersection of platform engineering and LLM tooling. I've spent the last 12+ years building production platforms including GraphQL schemas, permission systems, and large-scale frontend architecture in TypeScript, React, Ruby, and Java.",
     <>
-      In addition to my work at <Link to="/work">Zendesk</Link>, I like to experiment with open weights architecture. I&apos;ve been building multi-model coding agents, MCP servers, and software for my personal use in Rust and TypeScript.
+      In addition to my work at <Link to="/work">Zendesk</Link>, I like to experiment with{' '}
+      <a href="https://en.wikipedia.org/wiki/Open_weights" target="_blank" rel="noopener noreferrer">open-weights models</a>. I&apos;ve been building coding agents that coordinate several LLMs, MCP servers, and software for my personal use in Rust and TypeScript.
     </>,
   ],
 };
@@ -146,7 +147,8 @@ export interface ProjectDetailType {
   url: string;
   /** The language and main tools, in a line of grey after the name. */
   stack: string;
-  blurb: string;
+  /** Plain text, or text with links in it. */
+  blurb: React.ReactNode;
 }
 
 const projectDetails: ProjectDetailType[] = [
@@ -159,7 +161,15 @@ const projectDetails: ProjectDetailType[] = [
     title: 'LM Chat',
     url: 'https://github.com/akuttruff/lm-chat',
     stack: 'TypeScript, React, MCP',
-    blurb: 'A desktop and mobile web client for LM Studio that lets you chat with local models from your phone over Tailscale. Replies stream in, MCP tool calls appear as cards, memory is opt-in, and everything stays on your own network.',
+    blurb: (
+      <>
+        A desktop and mobile web client for LM Studio that lets you chat with local models from your phone over
+        Tailscale. Everything stays on your own local network; the replies stream in as they&apos;re written, tool
+        calls from MCP servers appear inline as cards, and the model only remembers what you choose to save
+        using{' '}
+        <a href="https://github.com/akuttruff/lm-memory-mcp" target="_blank" rel="noopener noreferrer">lm-memory-mcp</a>.
+      </>
+    ),
   }, {
     title: 'minimal-mcp-deep-research',
     url: 'https://github.com/akuttruff/minimal-mcp-deep-research',
