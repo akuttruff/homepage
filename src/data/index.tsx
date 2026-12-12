@@ -19,7 +19,7 @@ export interface RouteType {
 const routes: RouteType[] = [
   {
     link: '/home',
-    title: 'About',
+    title: 'Home',
   }, {
     link: '/work',
     title: 'Work',

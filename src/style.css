@@ -410,6 +410,11 @@ img {
 }
 
 /* The summary atop the Work page: the intro in the descriptions' text. */
+/* With no heading above it, the summary starts about where the other pages' first heading does. */
+.summary {
+    padding-top: 2em;
+}
+
 .summary p {
     margin-top: 1em;
 }
