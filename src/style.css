@@ -477,3 +477,55 @@ img {
     font-size: 0.9em;
     color: #666;
 }
+
+/* The designer and publisher links in the credit line, in the link blue. */
+.knit-credit a {
+    font-weight: 400;
+}
+
+.knit-credit a:hover, .knit-credit a:focus {
+    text-decoration: underline;
+}
+
+/* Every photo the same size, three to a row on any screen, cropped to one shape. */
+.knit-photos {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.knit-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    min-width: 0;
+    object-fit: cover;
+    padding: 0;
+    border-radius: 4px;
+}
+
+/* A project with no pattern to link keeps the linked titles' blue. */
+.knit .project-title {
+    color: #3d92c9;
+}
+
+/* A project with one photo: the photo in the first column, the title and credit beside it. */
+.knit-solo {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+}
+
+.knit-solo .knit-photos {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: 1fr;
+}
+
+.knit-solo .knit-head {
+    grid-column: 2 / span 2;
+    grid-row: 1;
+    padding-left: 1em;
+}

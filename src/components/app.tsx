@@ -11,6 +11,7 @@ import TechTalks from '../containers/tech-talks/index';
 import Writing from '../containers/writing';
 import Projects from '../containers/projects';
 import About from '../containers/about';
+import Knitting from '../containers/knitting';
 
 const App = (): React.JSX.Element => (
   <Router>
@@ -23,6 +24,7 @@ const App = (): React.JSX.Element => (
       <Route path="/projects" element={<Navigate to="/software" replace />} />
       <Route path="/talks" element={<TechTalks />} />
       <Route path="/music" element={<Music />} />
+      <Route path="/knitting" element={<Knitting />} />
       <Route path="/writing" element={<Writing />} />
     </Routes>
   </Router>

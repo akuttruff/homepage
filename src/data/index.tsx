@@ -32,6 +32,9 @@ const routes: RouteType[] = [
   }, {
     link: '/software',
     title: 'Software',
+  }, {
+    link: '/knitting',
+    title: 'Knitting',
   },
 ];
 
