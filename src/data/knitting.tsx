@@ -4,9 +4,9 @@ import darkwater4 from '../img/knitting/darkwater-4.webp';
 import wickerwork1 from '../img/knitting/wickerwork-1.webp';
 import wickerwork3 from '../img/knitting/wickerwork-3.webp';
 import wickerwork4 from '../img/knitting/wickerwork-4.webp';
-import ornament1 from '../img/knitting/ornament-1.webp';
 import ornament2 from '../img/knitting/ornament-2.webp';
 import ornament3 from '../img/knitting/ornament-3.webp';
+import ornament4 from '../img/knitting/ornament-4.webp';
 import underwing1 from '../img/knitting/underwing-1.webp';
 import hvide1 from '../img/knitting/hvide-1.webp';
 import hvide3 from '../img/knitting/hvide-3.webp';
@@ -96,11 +96,11 @@ const knittingProjects: KnittingProjectType[] = [
   },
   {
     title: 'Mini Ornaments',
-    details: 'Tiny stockings and a mitten, cabled and striped',
+    details: 'Tiny stockings, one striped green with a gold cuff and one cream with cables',
     photos: [
-      photo(ornament1, 'A tiny cream cabled mitten sitting on my palm', 750, 1000),
       photo(ornament2, 'A tiny cream stocking with a cable down the leg and a turned cuff', 1000, 1000),
       photo(ornament3, 'Two mini stockings with hanging loops, one green and cream with a gold cuff, one cream and cabled', 1000, 1000),
+      photo(ornament4, 'The two mini stockings beside a needle gauge, for scale', 1000, 750, '25% 50%'),
     ],
   },
   {

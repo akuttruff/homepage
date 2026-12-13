@@ -547,3 +547,12 @@ img {
     grid-row: 1;
     padding-left: 1em;
 }
+
+/* Knitting: photos carry each project, so the projects sit closer together than the text-heavy pages' entries. */
+.knit.project {
+    padding-top: 1.25em;
+}
+
+.knit.project + .knit.project {
+    margin-top: 1em;
+}
