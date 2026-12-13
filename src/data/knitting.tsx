@@ -107,7 +107,7 @@ const knittingProjects: KnittingProjectType[] = [
     title: 'Mitred Square Blanket',
     patternUrl: 'https://www.theknittingsquirrel.com/how-to-knit-a-mitred-square-blanket/',
     designer: { name: 'The Knitting Squirrel', url: 'https://www.theknittingsquirrel.com/blog/' },
-    details: 'Garter-stitch mitered squares, each one picked up from its neighboring square and joined as you go',
+    details: 'Garter-stitch mitered squares, each one picked up from its neighboring square',
     photos: [
       photo(blanket5, 'A new square on the needles, with the dog asleep behind it', 1000, 750, '70% 50%'),
       photo(blanket4, 'Finished rows of the blanket folded in a drawer with the next cake of yarn', 750, 1000),
