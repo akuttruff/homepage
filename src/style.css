@@ -35,7 +35,7 @@ a:focus-visible {
     color: #fff;
 }
 
-a:hover, a:focus, .bi-twitter:hover, .bi-github:hover, .bi-linkedin:hover {
+a:hover, a:focus, .bi-github:hover, .bi-linkedin:hover {
     color: #3d92c9;
     text-decoration: none;
 }
@@ -166,6 +166,14 @@ img {
     font-size: 30px
 }
 
+/* The page you're on: underlined in the tagline's light blue. */
+.anchor-styles.active {
+    text-decoration: underline;
+    text-decoration-color: #b0cadb;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
 .anchor-styles a:hover {
     color: #3d92c9;
     text-decoration: none;
@@ -190,6 +198,11 @@ img {
     padding-top: 2em;
     padding-bottom: 2em;
     margin-top: -4em;
+    /* About 75 characters a line: past that the eye loses its place going back to the next line. */
+    max-width: 44em;
+    /* On a wide screen the room left over splits evenly on both sides of the column. */
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .title {
@@ -210,7 +223,8 @@ img {
     font-size: 1.2em;
     color: #444;
     line-height: 1.4em;
-    letter-spacing: 1.1px;
+    /* Regular weight and normal spacing: the light, spaced-out face read faint in paragraphs. */
+    font-weight: 400;
 }
 
 .description a, .edu a {
@@ -407,6 +421,34 @@ img {
     .bio {
         font-size: 1.5em;
     }
+}
+
+/* Wide screens: larger text and a wider column, so the page fills more of the room at a comfortable size. */
+@media (min-width: 1400px) {
+    .content {
+        font-size: 1.15em;
+    }
+
+    .resume {
+        max-width: 50em;
+    }
+}
+
+/* The photo atop the Home page, wide so both faces and the water show; the summary follows it. */
+.home-photo {
+    display: block;
+    /* As wide as the text column, so the photo and the summary share both edges. */
+    width: 100%;
+    height: auto;
+    /* With the content's padding and the resume's pull-up, this leaves the same room above as at the left. */
+    margin-top: 2em;
+    padding: 0;
+    border-radius: 8px;
+}
+
+/* Under the photo, the summary needs no room of its own above it: its first paragraph's margin is the gap. */
+.home-photo + .summary {
+    padding-top: 0;
 }
 
 /* The summary atop the Work page: the intro in the descriptions' text. */
