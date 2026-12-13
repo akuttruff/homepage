@@ -12,9 +12,11 @@ import Writing from '../containers/writing';
 import Projects from '../containers/projects';
 import About from '../containers/about';
 import Knitting from '../containers/knitting';
+import ScrollToTop from './scroll-to-top';
 
 const App = (): React.JSX.Element => (
   <Router>
+    <ScrollToTop />
     <Routes>
       <Route path="/" element={<Navigate to="/home" replace />} />
       <Route path="/work" element={<Resume />} />
