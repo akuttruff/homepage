@@ -87,7 +87,7 @@ const knittingProjects: KnittingProjectType[] = [
     title: 'Hvide',
     patternUrl: 'https://www.ravelry.com/patterns/library/hvide',
     designer: { name: 'ANKESTRiCK', url: 'https://www.ravelry.com/designers/ankestrick' },
-    details: 'Fingering weight · top-down, garter-stitch saddle shoulders and a V-neck',
+    details: 'Fingering weight · top-down, garter-stitch V-neck sweater with drop shoulders',
     photos: [
       photo(hvide3, 'Hvide finished and folded to show a sleeve', 750, 1000),
       photo(hvide4, 'Hvide laid flat with its sleeves crossed, showing the garter-stitch shoulders', 750, 1000),
