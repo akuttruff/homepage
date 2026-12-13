@@ -528,6 +528,127 @@ img {
     color: #3d92c9;
 }
 
+/* Each photo is a button that opens it large; it looks like just the photo. */
+.knit-photo {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    border-radius: 4px;
+}
+
+.knit-photo:focus-visible {
+    outline: 2px solid #3d92c9;
+    outline-offset: 2px;
+}
+
+/* The lightbox: a photo as large as the screen allows, over a dark backdrop, its description under it. */
+.lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(20, 20, 20, 0.92);
+    color: #eee;
+    overscroll-behavior: contain;
+}
+
+.lightbox::backdrop {
+    background: transparent;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+}
+
+.lightbox-figure img {
+    display: block;
+    max-width: calc(100vw - 7em);
+    max-height: calc(100dvh - 6em);
+    width: auto;
+    height: auto;
+    padding: 0;
+    border-radius: 4px;
+    pointer-events: auto;
+}
+
+.lightbox-figure figcaption {
+    margin-top: 0.75em;
+    padding: 0 1em;
+    max-width: 40em;
+    text-align: center;
+    font-size: 0.95em;
+    color: #ccc;
+}
+
+.lightbox-close, .lightbox-step {
+    position: absolute;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.8;
+}
+
+.lightbox-close:hover, .lightbox-step:hover,
+.lightbox-close:focus-visible, .lightbox-step:focus-visible {
+    opacity: 1;
+}
+
+.lightbox-close {
+    top: 0.4em;
+    right: 0.5em;
+    font-size: 2.6em;
+    padding: 0.1em 0.3em;
+}
+
+.lightbox-step {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3.5em;
+    padding: 0.3em 0.35em;
+}
+
+.lightbox-prev {
+    left: 0.1em;
+}
+
+.lightbox-next {
+    right: 0.1em;
+}
+
+/* Phones: the photo takes the full width; swiping steps through, and the arrows sit small at the bottom corners. */
+@media (max-width: 600px) {
+    .lightbox-figure img {
+        max-width: 100vw;
+        max-height: calc(100dvh - 9em);
+        border-radius: 0;
+    }
+
+    .lightbox-step {
+        top: auto;
+        bottom: 0.3em;
+        transform: none;
+        font-size: 2.6em;
+    }
+}
+
 /* A project with one photo: the photo in the first column, the title and credit beside it. */
 .knit-solo {
     display: grid;
