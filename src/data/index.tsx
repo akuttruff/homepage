@@ -241,7 +241,7 @@ const workDetails: WorkDetailType[] = [
     title: 'Senior Front End Engineer',
     descriptionItems: [
       'Implemented OAuth single sign-on for the Skyward Cloud Platform',
-      'Led the migration of the Skyward Cloud Platform from AngularJS to React/Redux, improving performance and maintainability for a drone-operations platform at scale',
+      'Led the migration of the Skyward Cloud Platform from AngularJS to React/Redux, improving performance and maintainability for a commercial drone operations platform at scale',
       'Architected new features with React hooks and Apollo Client; optimized state management for large-scale data visualizations and implemented comprehensive unit and E2E test coverage',
       'Improved the CI/CD pipeline and established coding standards adopted across the frontend team',
     ],
