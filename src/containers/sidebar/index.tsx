@@ -75,7 +75,7 @@ const DesktopSidebar = () => (
   <div className="sidebar">
     <header className="header">
       <h1 className="name">Amie Kuttruff </h1>
-      <h2 className="bio">Software engineer, violinist.</h2>
+      <h2 className="bio">Software engineer, violinist, knitter.</h2>
       <Routes routes={routes} />
       <SocialLinks socialLinks={socialLinks} />
     </header>

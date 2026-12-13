@@ -24,14 +24,14 @@ const routes: RouteType[] = [
     link: '/work',
     title: 'Work',
   }, {
-    link: '/music',
-    title: 'Music',
+    link: '/software',
+    title: 'Software',
   }, {
     link: '/talks',
     title: 'Tech Talks',
   }, {
-    link: '/software',
-    title: 'Software',
+    link: '/music',
+    title: 'Music',
   }, {
     link: '/knitting',
     title: 'Knitting',

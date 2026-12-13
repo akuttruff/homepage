@@ -35,7 +35,7 @@ describe('Sidebar', () => {
 
       // Desktop sidebar should have the sidebar class
       expect(document.querySelector('.sidebar')).toBeInTheDocument();
-      expect(screen.getByText('Software engineer, violinist.')).toBeInTheDocument();
+      expect(screen.getByText('Software engineer, violinist, knitter.')).toBeInTheDocument();
     });
 
     it('does not render the hamburger menu at desktop widths', () => {
