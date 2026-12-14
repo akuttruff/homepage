@@ -85,7 +85,7 @@ const educationDetails: EducationDetailType[] = [
 
 export const summary: { paragraphs: React.ReactNode[] } = {
   paragraphs: [
-    "I'm a senior software engineer who builds platforms and LLM tooling. I've spent most of my career designing the data-intensive systems that other teams build on — access control, API schemas, large-scale data migrations, and shared UI libraries. I've modernized legacy codebases across the stack in TypeScript, React, Ruby, Java, and Clojure.",
+    "I'm a senior software engineer who builds platforms and LLM tooling. I've spent most of my career designing the systems that other teams build on — access control, API schemas, large-scale data migrations, and shared UI libraries. I've modernized legacy codebases across the stack in TypeScript, React, Ruby, Java, and Clojure.",
     <>
       Outside my work at <Link to="/work">Zendesk</Link>, I like to experiment with{' '}
       <a href="https://en.wikipedia.org/wiki/Open_weights" target="_blank" rel="noopener noreferrer">open-weights models</a>{' '}
