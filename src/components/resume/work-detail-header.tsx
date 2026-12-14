@@ -13,27 +13,23 @@ interface WorkDetailHeaderProps {
   detail: WorkDetailType;
 }
 
-const WorkDetailHeader = ({ detail }: WorkDetailHeaderProps) => {
+/** One line: the company and the role on the left, the dates in grey on the right. */
+const WorkDetailHeader = ({ detail }: WorkDetailHeaderProps): React.JSX.Element => {
   const {
-    img,
-    alt,
     companyUrl,
     timeRange,
     title,
     company,
   } = detail;
   return (
-    <div>
-      <div className="title">
-        <a href={companyUrl} target="_blank" rel="noopener noreferrer">
-          <img src={img} alt={alt} height="60px" />
-        </a>
+    <div className="job-header">
+      <div className="job-role">
+        {company && (
+          <a className="job-company" href={companyUrl} target="_blank" rel="noopener noreferrer">{company}</a>
+        )}
+        <span className="job-title">{title}</span>
       </div>
-      <div className="title">
-        {company && <a href={companyUrl} target="_blank" rel="noopener noreferrer">{company}</a> }
-        <div className="time">{timeRange}</div>
-        {title}
-      </div>
+      <div className="job-time">{timeRange}</div>
     </div>
   );
 };

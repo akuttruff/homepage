@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 export interface RouteType {
   link: string;
@@ -14,7 +14,12 @@ const Route = ({ route }: RouteProps) => {
   const { link, title } = route;
   return (
     <li className="route">
-      <Link to={link} className="anchor-styles">{title}</Link>
+      <NavLink
+        to={link}
+        className={({ isActive }) => (isActive ? 'anchor-styles active' : 'anchor-styles')}
+      >
+        {title}
+      </NavLink>
     </li>
   );
 };

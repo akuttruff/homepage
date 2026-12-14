@@ -29,7 +29,11 @@ import Sidebar from '../containers/sidebar/index';
 describe('Sidebar (Hamburger mode)', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 500 });
+    (window as unknown as { matchMedia: unknown }).matchMedia = () => ({
+      matches: false,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    });
   });
 
   it('renders the hamburger menu button initially', () => {

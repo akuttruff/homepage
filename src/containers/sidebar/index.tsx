@@ -1,8 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import useMediaQuery from '../../components/hooks/useMediaQuery';
 import SocialLinks from '../../components/sidebar/social-links';
 import Routes from '../../components/sidebar/routes';
 import { routes, socialLinks } from '../../data';
-import { DESKTOP_MIN_WIDTH } from '../../components/breakpoints';
+import { DESKTOP_MIN_WIDTH, DESKTOP_QUERY } from '../../components/breakpoints';
 
 export { DESKTOP_MIN_WIDTH };
 
@@ -58,7 +60,7 @@ const Hamburger = ({ isOpen, setIsOpen }: HamburgerProps) => {
       role="button"
       tabIndex={0}
     >
-      <h2 className="bio">Amie Kuttruff </h2>
+      <h2 className="bio">Amie Kuttruff</h2>
 
       {isOpen ? <CloseIcon /> : <MenuIcon />}
       { isOpen ? (
@@ -71,33 +73,40 @@ const Hamburger = ({ isOpen, setIsOpen }: HamburgerProps) => {
   );
 };
 
+/**
+ * On wide screens, a light header across the top: the name and tagline on the left, and on the right one row of
+ * page links ending in the GitHub and LinkedIn icons. Its edges line up with the text column below.
+ */
 const DesktopSidebar = () => (
-  <div className="sidebar">
-    <header className="header">
-      <h1 className="name">Amie Kuttruff </h1>
-      <h2 className="bio">Software engineer, violinist.</h2>
-      <Routes routes={routes} />
-      <SocialLinks socialLinks={socialLinks} />
+  <div className="site-header">
+    <header className="site-header-inner">
+      <div className="site-title">
+        <h1 className="name"><Link to="/home">Amie Kuttruff</Link></h1>
+        <h2 className="bio">Software engineer, violinist, knitter.</h2>
+      </div>
+      <div className="site-nav">
+        <Routes routes={routes} />
+        <div className="site-social">
+          <SocialLinks socialLinks={socialLinks} />
+        </div>
+      </div>
     </header>
   </div>
 );
 
-const Sidebar = () => {
-  const [width, setWidth] = useState<number>(window.innerWidth);
+/**
+ * The top header on wide screens and the hamburger menu on narrow ones. It asks the same media query as the
+ * stylesheet, because window.innerWidth grows when a phone's page is zoomed out and would draw the desktop
+ * menu under phone styles.
+ */
+const Sidebar = (): React.JSX.Element => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
 
-  React.useEffect(() => {
-    const handleWindowResize = () => setWidth(window.innerWidth);
-    window.addEventListener('resize', handleWindowResize);
-    return () => window.removeEventListener('resize', handleWindowResize);
-  }, []);
-
-  const isDesktop = width >= DESKTOP_MIN_WIDTH;
-  
   if (isDesktop) {
     return <DesktopSidebar />;
   }
-  
+
   return <Hamburger isOpen={isOpen} setIsOpen={setIsOpen} />;
 };
 

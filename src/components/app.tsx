@@ -7,13 +7,15 @@ import {
 } from 'react-router-dom';
 import Resume from '../containers/resume/index';
 import Music from '../containers/music/index';
-import TechTalks from '../containers/tech-talks/index';
 import Writing from '../containers/writing';
 import Projects from '../containers/projects';
 import About from '../containers/about';
+import Knitting from '../containers/knitting';
+import ScrollToTop from './scroll-to-top';
 
 const App = (): React.JSX.Element => (
   <Router>
+    <ScrollToTop />
     <Routes>
       <Route path="/" element={<Navigate to="/home" replace />} />
       <Route path="/work" element={<Resume />} />
@@ -21,8 +23,10 @@ const App = (): React.JSX.Element => (
       <Route path="/about" element={<Navigate to="/home" replace />} />
       <Route path="/software" element={<Projects />} />
       <Route path="/projects" element={<Navigate to="/software" replace />} />
-      <Route path="/talks" element={<TechTalks />} />
+      {/* The talks now sit on the Work page; old links to /talks land there. */}
+      <Route path="/talks" element={<Navigate to="/work" replace />} />
       <Route path="/music" element={<Music />} />
+      <Route path="/knitting" element={<Knitting />} />
       <Route path="/writing" element={<Writing />} />
     </Routes>
   </Router>

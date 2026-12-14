@@ -3,6 +3,7 @@ import littleBirdLogo from './littlebird_logo.webp';
 import renewLogo from './renew.webp';
 import skywardLogo from './skyward.webp';
 import violinPhoto from './violin.webp';
+import homePhoto from './amie-and-dog.webp';
 import flightInsightsPhoto from './flight-insights.webp';
 import zendeskLogo from './zendesk-logo.webp';
 import lmChatDesktop from './projects/lm-chat-desktop.webp';
@@ -29,6 +30,7 @@ import weftResult from './projects/weft-result.webp';
 import weftIcon from './projects/weft-icon.webp';
 
 export {
+  homePhoto,
   jamaLogo,
   littleBirdLogo,
   renewLogo,

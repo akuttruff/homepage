@@ -7,14 +7,13 @@ const Projects = () => (
     <Sidebar />
     <div className="content">
       <div className="resume">
-        <h1 className="resume-subhead">Projects</h1>
+        <h1 className="resume-subhead">Software</h1>
         <p className="project-intro">
           A collection of software projects that I serve via
           {' '}
           <a href="https://tailscale.com" target="_blank" rel="noopener noreferrer">Tailscale</a>
           {' '}
-          from my home server, a Mac Studio with an M4 Max (16-core CPU, 40-core GPU) and 128 GB of
-          unified memory, running
+          from my home server, a Mac Studio with 128 GB of memory, running
           {' '}
           <a href="https://en.wikipedia.org/wiki/Open_weights" target="_blank" rel="noopener noreferrer">open-weights models</a>
           {' '}

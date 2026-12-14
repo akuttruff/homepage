@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Stop at the first failure, so a failed build never ships the build left over from last time.
+set -e
+
 APP_ID="${AWS_AMPLIFY_APP_ID}"
 if [ -z "$APP_ID" ]; then
   echo "❌ Error: AWS_AMPLIFY_APP_ID environment variable not set"

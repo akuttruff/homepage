@@ -1,3 +1,21 @@
+/* Every photo, screenshot, and video takes the Home photo's softly rounded corners. */
+:root {
+    --photo-radius: 8px;
+    /* The page's column (--page-wide), which the desktop header shares so their edges line up, and the
+       reading width that a block of running text keeps inside it (--page). */
+    --page: 44rem;
+    --page-wide: 64rem;
+    --page-gutter: 3rem;
+}
+
+@media (min-width: 1400px) {
+    :root {
+        --page: 57.5rem;
+        --page-wide: 72rem;
+        --page-gutter: 3.45rem;
+    }
+}
+
 #layout {
     padding: 0;
     background-color: white
@@ -21,13 +39,13 @@ body {
 
 a {
     text-decoration: none;
-    color: #3d92c9;
+    color: #2f78a8;
     outline: 0;
 }
 
 /* Focus styles for accessibility (keyboard navigation only) */
 a:focus-visible {
-    outline: 2px solid #3d92c9;
+    outline: 2px solid #2f78a8;
     outline-offset: 2px;
 }
 
@@ -35,8 +53,8 @@ a:focus-visible {
     color: #fff;
 }
 
-a:hover, a:focus, .bi-twitter:hover, .bi-github:hover, .bi-linkedin:hover {
-    color: #3d92c9;
+a:hover, a:focus, .bi-github:hover, .bi-linkedin:hover {
+    color: #2f78a8;
     text-decoration: none;
 }
 
@@ -47,20 +65,16 @@ i {
 
 /* Focus styles for accessibility (keyboard navigation only) */
 i:focus-visible {
-    outline: 2px solid #3d92c9;
+    outline: 2px solid #2f78a8;
     outline-offset: 2px;
 }
 
 i:hover, i:focus {
-    color: #3d92c9;
+    color: #2f78a8;
 }
 
 img {
     padding: 20px 0
-}
-
-.talk-title {
-    padding-bottom: 1em;
 }
 
 .header {
@@ -68,9 +82,39 @@ img {
     padding-top: 1em;
 }
 
-.sidebar, .hamburger, .menu {
-    background: #666666;
-    color: #fff;
+.hamburger, .menu {
+    background: #fff;
+    color: #333;
+}
+
+/* On a phone, the same light look as the desktop header: dark name and icons on white, with a soft rule below. */
+.hamburger {
+    border-bottom: 1px solid #eee;
+}
+
+.hamburger .bio {
+    color: #333;
+}
+
+.hamburger .bi {
+    color: #555;
+}
+
+.menu {
+    border-bottom: 1px solid #eee;
+}
+
+.menu .anchor-styles {
+    color: #333;
+}
+
+.menu .anchor-styles.active {
+    color: #2f78a8;
+    text-decoration-color: #2f78a8;
+}
+
+.menu .nav-list .bi {
+    color: #808080;
 }
 
 .hamburger {
@@ -117,7 +161,8 @@ img {
 .bio, .location {
     margin-top: 0;
     font-size: 2em;
-    color: #b0cadb;
+    /* Light enough to reach 4.6:1 on the sidebar's grey. */
+    color: #dae8f3;
 }
 
 .name {
@@ -126,6 +171,8 @@ img {
 
 .bio {
     letter-spacing: 1.25px;
+    /* When it wraps, split the line evenly rather than leaving one word on its own. */
+    text-wrap: balance;
 }
 
 .nav-item {
@@ -147,12 +194,12 @@ img {
 
 .nav-icon a:hover,
 .nav-icon a:focus {
-    color: #3d92c9;
+    color: #2f78a8;
     text-decoration: none;
 }
 
 .ionicon a:hover {
-    color: #3d92c9;
+    color: #2f78a8;
     text-decoration: none;
 }
 
@@ -166,8 +213,16 @@ img {
     font-size: 30px
 }
 
+/* The page you're on: underlined in the tagline's light blue. */
+.anchor-styles.active {
+    text-decoration: underline;
+    text-decoration-color: #b0cadb;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
 .anchor-styles a:hover {
-    color: #3d92c9;
+    color: #2f78a8;
     text-decoration: none;
 }
 
@@ -180,6 +235,7 @@ img {
     margin-left: -1em;
     margin-top: -1em;
     padding-top: 2em;
+    padding-bottom: 0.3em;
 }
 
 .content {
@@ -190,6 +246,11 @@ img {
     padding-top: 2em;
     padding-bottom: 2em;
     margin-top: -4em;
+    /* The wide column. Running text inside it keeps a reading width of its own (--page), or sits beside an image. */
+    max-width: var(--page-wide);
+    /* On a wide screen the room left over splits evenly on both sides of the column. */
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .title {
@@ -206,21 +267,104 @@ img {
     color: #666;
 }
 
+/* A job's heading on one line: the company and the role on the left, the dates in grey on the right. */
+.job-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 1.5em;
+    margin-top: 1em;
+    font-size: 1.2em;
+    letter-spacing: 0.5px;
+}
+
+.job-role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6em;
+}
+
+.job-company {
+    color: #2f78a8;
+    text-decoration: none;
+    letter-spacing: 1.1px;
+}
+
+/* Lato Regular in a darker grey, rather than a bold the site doesn't load (the browser would fake it). */
+.job-title {
+    color: #333;
+    font-weight: 400;
+}
+
+.job-time {
+    color: #707070;
+    white-space: nowrap;
+}
+
+/* The Work title with the resume link at the right end of its line, just above the rule. */
+.subhead-row {
+    position: relative;
+}
+
+.resume-download {
+    position: absolute;
+    right: 0;
+    bottom: 0.55em;
+    font-size: 1em;
+    color: #666;
+    letter-spacing: 0.5px;
+    text-decoration: underline;
+    text-decoration-color: #bbb;
+    text-underline-offset: 2px;
+}
+
+.resume-download:hover, .resume-download:focus {
+    color: #2f78a8;
+    text-decoration-color: #2f78a8;
+}
+
+/* The bullets sit close under their heading. */
+.job .description ul {
+    margin-top: 0.5em;
+}
+
 .description, .edu {
     font-size: 1.2em;
     color: #444;
     line-height: 1.4em;
-    letter-spacing: 1.1px;
-}
-
-.description a, .edu a {
+    /* Regular weight and normal spacing: the light, spaced-out face read faint in paragraphs. */
     font-weight: 400;
-    text-decoration: underline;
-    color: #3d92c9;
 }
 
-.description a:hover, .edu a:hover {
-    color: #3d92c9;
+/* Links inside running text read as text, with a light underline that turns blue on hover. */
+.description a, .project-intro a, .project-summary a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-color: #bbb;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.description a:hover, .description a:focus,
+.project-intro a:hover, .project-intro a:focus,
+.project-summary a:hover, .project-summary a:focus {
+    color: #2f78a8;
+    text-decoration-color: #2f78a8;
+}
+
+/* Links that name something (a school, a project, a designer) stay blue, underlined on hover. */
+.edu a, .selected-projects li > a {
+    color: #2f78a8;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.edu a:hover, .edu a:focus,
+.selected-projects li > a:hover, .selected-projects li > a:focus {
+    text-decoration: underline;
 }
 
 .col {
@@ -228,42 +372,28 @@ img {
     flex-direction: column;
 }
 
-#graph-ql {
-    padding-top: 30px;
-    padding-bottom: 20px;
-}
-
 .project-intro {
     font-size: 1.2em;
     color: #444;
     line-height: 1.4em;
-    letter-spacing: 1.1px;
     margin: 1.5em 0 0;
     /* The same soft rule as under the page title, closing the intro before the projects. */
     padding-bottom: 2em;
     border-bottom: 1px solid #eee;
 }
 
-.project-intro a, .project-summary a {
-    font-weight: 400;
-    text-decoration: underline;
-    color: #3d92c9;
-}
-
 .project {
     padding-top: 2em;
 }
 
-/* The same soft rule as under the page titles, between one project, job or talk and the next. */
+/* The same soft rule as under the page titles, between one project, job, or talk and the next. */
 .project + .project,
-.job + .job,
-.talk + .talk {
+.job + .job {
     margin-top: 2.5em;
     border-top: 1px solid #eee;
 }
 
-.job + .job,
-.talk + .talk {
+.job + .job {
     padding-top: 1em;
 }
 
@@ -279,7 +409,7 @@ img {
     height: auto;
     padding: 0;
     border: 1px solid #ddd;
-    border-radius: 4px;
+    border-radius: var(--photo-radius);
     box-sizing: border-box;
 }
 
@@ -333,7 +463,7 @@ img {
 }
 
 .project-repo:hover, .project-repo:focus {
-    color: #3d92c9;
+    color: #2f78a8;
     text-decoration: underline;
 }
 
@@ -351,7 +481,59 @@ img {
     font-size: 1.2em;
     color: #444;
     line-height: 1.4em;
+}
+
+/* The repo and the stack, or a talk's venue, on one grey line under the name. */
+.project-meta {
+    color: #666;
+    font-size: 0.95em;
     letter-spacing: 1.1px;
+    padding: 0.3em 0 1.2em;
+}
+
+.project-meta .project-repo,
+.project-meta .project-stack {
+    display: inline;
+    font-size: inherit;
+    padding: 0;
+}
+
+/* A talk's poster or video, the full width of its box, with rounded corners. */
+.talk-media img,
+.talk-media video {
+    display: block;
+    width: 100%;
+    /* No padding from the img rule, or the rounding falls on the padding and the picture keeps square corners. */
+    padding: 0;
+    border-radius: var(--photo-radius);
+}
+
+/* Music: the photo, then a few sentences under it. */
+.music-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.5em;
+    padding: 0;
+    border-radius: var(--photo-radius);
+}
+
+.music-text p {
+    margin: 1em 0 0;
+}
+
+/* The Performances heading sits a little below the contact line, like Selected Projects on Home. */
+.music-subhead {
+    margin-top: 1em;
+}
+
+/* With no photos, the meta line and the summary sit close together. */
+.performance .project-meta {
+    padding-bottom: 0;
+}
+
+.performance .project-summary {
+    padding-top: 0.6em;
 }
 
 @media (min-width: 913px) {
@@ -377,22 +559,122 @@ img {
     }
 
     .content {
-        margin-left: 380px;
-        padding: 3em 3em 3em 3em;
+        padding: 2em var(--page-gutter) 3em;
         background-color: white;
         width: auto;
     }
 
-    .header {
-        margin: 40% 2em 0;
-        text-align: right;
+    /* A light header across the top, as wide as the text column below it: name and tagline on the left, links on the right. */
+    .site-header {
+        border-bottom: 1px solid #eee;
     }
 
-    .sidebar {
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        width: 380px;
+    /* As wide as the page's column, with the same side gutters, so the name and the text below start on one line. */
+    .site-header-inner {
+        max-width: var(--page-wide);
+        margin: 0 auto;
+        padding: 2em var(--page-gutter) 1.25em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2em;
+    }
+
+    .site-header .bio {
+        margin-top: 0.2em;
+    }
+
+    .site-header .name,
+    .site-header .bio {
+        text-align: left;
+        letter-spacing: 0.5px;
+    }
+
+    .site-header .name {
+        font-size: 1.9em;
+    }
+
+    .site-header .name a {
+        color: #333;
+        text-decoration: none;
+    }
+
+    .site-header .bio {
+        font-size: 1.15em;
+        color: #6e6e6e;
+    }
+
+    /* The page links and the icons share one row, with the icons set apart by a wider gap. */
+    .site-nav {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .site-nav .routes {
+        flex-direction: row;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        padding: 0;
+        margin: 0;
+    }
+
+    .site-nav .route {
+        padding: 0 0 0 1.2em;
+    }
+
+    .site-header .anchor-styles {
+        color: #555;
+        font-size: 1.15em;
+        letter-spacing: 0.5px;
+    }
+
+    .site-header .anchor-styles:hover {
+        color: #2f78a8;
+    }
+
+    .site-header .anchor-styles.active {
+        color: #2f78a8;
+        text-decoration-color: #2f78a8;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 6px;
+    }
+
+    .site-social {
+        margin-left: 2em;
+    }
+
+    .site-social .nav-list {
+        align-items: center;
+        font-size: 1em;
+    }
+
+    .site-social .nav-item {
+        display: flex;
+        padding: 0 0 0 1em;
+    }
+
+    .site-social .nav-item:first-child {
+        padding-left: 0;
+    }
+
+    .site-social a {
+        display: flex;
+    }
+
+    .site-social a,
+    .site-social svg {
+        color: #808080;
+    }
+
+    .site-social a:hover svg {
+        color: #2f78a8;
+    }
+
+    .site-social svg {
+        width: 20px;
+        height: 20px;
     }
 
     .layout {
@@ -407,6 +689,31 @@ img {
     .bio {
         font-size: 1.5em;
     }
+}
+
+/* Wide screens: larger text and a wider column, so the page fills more of the room at a comfortable size. */
+@media (min-width: 1400px) {
+    .content {
+        font-size: 1.15em;
+    }
+
+}
+
+/* The photo atop the Home page, wide so both faces and the water show; the summary follows it. */
+.home-photo {
+    display: block;
+    /* As wide as the text column, so the photo and the summary share both edges. */
+    width: 100%;
+    height: auto;
+    /* With the content's padding and the resume's pull-up, this leaves the same room above as at the left. */
+    margin-top: 2em;
+    padding: 0;
+    border-radius: var(--photo-radius);
+}
+
+/* Under the photo, the summary needs no room of its own above it: its first paragraph's margin is the gap. */
+.home-photo + .summary {
+    padding-top: 0;
 }
 
 /* The summary atop the Work page: the intro in the descriptions' text. */
@@ -428,10 +735,416 @@ img {
 .selected-projects .project-stack {
     margin-left: 0.6em;
     font-size: 0.85em;
-    color: #888;
+    color: #707070;
 }
 
 .selected-projects .more-projects {
     font-size: 0.9em;
     color: #666;
+}
+
+/* The designer and publisher links in the credit line, in the link blue. */
+.knit-credit a {
+    font-weight: 400;
+}
+
+.knit-credit a:hover, .knit-credit a:focus {
+    text-decoration: underline;
+}
+
+/* Every photo the same size, three to a row on any screen, cropped to one shape. */
+.knit-photos {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.knit-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    min-width: 0;
+    object-fit: cover;
+    padding: 0;
+    border-radius: var(--photo-radius);
+}
+
+/* A project with no pattern to link keeps the linked titles' blue. */
+.knit .project-title {
+    color: #2f78a8;
+}
+
+/* Each photo is a button that opens it large; it looks like just the photo. */
+.knit-photo {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    border-radius: var(--photo-radius);
+}
+
+.knit-photo:focus-visible {
+    outline: 2px solid #2f78a8;
+    outline-offset: 2px;
+}
+
+/* The lightbox: a photo as large as the screen allows, over a dark backdrop, its description under it. */
+.lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(20, 20, 20, 0.92);
+    color: #eee;
+    overscroll-behavior: contain;
+}
+
+.lightbox::backdrop {
+    background: transparent;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+}
+
+.lightbox-figure img {
+    display: block;
+    max-width: calc(100vw - 7em);
+    max-height: calc(100dvh - 6em);
+    width: auto;
+    height: auto;
+    padding: 0;
+    border-radius: var(--photo-radius);
+    pointer-events: auto;
+}
+
+.lightbox-figure figcaption {
+    margin-top: 0.75em;
+    padding: 0 1em;
+    max-width: 40em;
+    text-align: center;
+    font-size: 0.95em;
+    color: #ccc;
+}
+
+.lightbox-close, .lightbox-step {
+    position: absolute;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.8;
+}
+
+.lightbox-close:hover, .lightbox-step:hover,
+.lightbox-close:focus-visible, .lightbox-step:focus-visible {
+    opacity: 1;
+}
+
+.lightbox-close {
+    top: 0.4em;
+    right: 0.5em;
+    font-size: 2.6em;
+    padding: 0.1em 0.3em;
+}
+
+.lightbox-step {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3.5em;
+    padding: 0.3em 0.35em;
+}
+
+.lightbox-prev {
+    left: 0.1em;
+}
+
+.lightbox-next {
+    right: 0.1em;
+}
+
+/* Phones: the photo takes the full width; swiping steps through, and the arrows sit small at the bottom corners. */
+@media (max-width: 600px) {
+    .lightbox-figure img {
+        max-width: 100vw;
+        max-height: calc(100dvh - 9em);
+        border-radius: 0;
+    }
+
+    .lightbox-step {
+        top: auto;
+        bottom: 0.3em;
+        transform: none;
+        font-size: 2.6em;
+    }
+}
+
+/* A project with one photo: the photo in the first column, the title and credit beside it. */
+.knit-solo {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+}
+
+.knit-solo .knit-photos {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: 1fr;
+}
+
+.knit-solo .knit-head {
+    grid-column: 2 / span 2;
+    grid-row: 1;
+    padding-left: 1em;
+}
+
+/* Knitting: photos carry each project, so the projects sit closer together than the text-heavy pages' entries. */
+.knit.project {
+    padding-top: 1.25em;
+}
+
+.knit.project + .knit.project {
+    margin-top: 1em;
+}
+
+/* Desktop: images beside the text, so each page uses the width rather than running long and narrow. */
+@media (min-width: 913px) {
+    /* Home: the photo on the left, the summary beside it. The photo takes the larger share, trimmed at the
+       sides to 3:2, between its own wide frame and the squarer 4:3, so both faces keep their room. */
+    .home-intro {
+        display: grid;
+        grid-template-columns: 6fr 5fr;
+        column-gap: 2.5em;
+        align-items: center;
+        margin-top: 2em;
+    }
+
+    .home-intro .home-photo {
+        margin-top: 0;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+    }
+
+    .home-intro .summary p:first-child {
+        margin-top: 0;
+    }
+
+    .home-intro .summary p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Selected Projects in two columns that flow like a newspaper's, so each entry sits right under the one above
+       it, however many lines its neighbor across the way runs to. */
+    .selected-projects ul {
+        columns: 2;
+        column-gap: 2.5em;
+    }
+
+    .selected-projects li {
+        break-inside: avoid;
+        padding-bottom: 1em;
+    }
+
+    .selected-projects li + li {
+        margin-top: 0;
+    }
+
+    /* Software: the intro keeps a reading width, and its rule moves to the first project so it spans the column. */
+    .project-intro {
+        max-width: var(--page);
+        border-bottom: 0;
+    }
+
+    .project-intro + .project {
+        border-top: 1px solid #eee;
+    }
+
+    /* Software: each project a row, the screenshots on one side and the name and write-up on the other,
+       alternating sides down the page. */
+    .project:not(.performance):not(.knit) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "images text";
+        column-gap: 2.5em;
+        /* The images and the text centered on each other, whichever is taller. */
+        align-items: center;
+    }
+
+    .project:not(.performance):not(.knit):nth-of-type(even) {
+        grid-template-areas: "text images";
+    }
+
+    .project-text {
+        grid-area: text;
+    }
+
+    .project-images {
+        grid-area: images;
+    }
+
+    .project-text > .project-summary {
+        padding-top: 0;
+    }
+
+    .project-head .project-meta {
+        padding-bottom: 1em;
+    }
+
+    /* Work: the company, role, and dates in a narrow column on the left, the bullets beside them. */
+    .job {
+        display: grid;
+        grid-template-columns: 15em 1fr;
+        column-gap: 2.5em;
+        align-items: start;
+    }
+
+    .job-header {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 0.3em;
+        margin-top: 1em;
+    }
+
+    .job-role {
+        flex-direction: column;
+        row-gap: 0.3em;
+    }
+
+    .job .description ul {
+        margin-top: 1em;
+    }
+
+    /* Music: like Home, the photo on the left with the description beside it, centered on each other. */
+    .music-intro {
+        display: grid;
+        grid-template-columns: 6fr 5fr;
+        column-gap: 2.5em;
+        align-items: center;
+        margin-top: 1.5em;
+    }
+
+    .music-intro .music-photo {
+        margin-top: 0;
+    }
+
+    .music-intro .music-text p {
+        margin: 0;
+    }
+
+    /* Each performance like a job on Work: its name, venue, and date on the left, what it was beside them. */
+    .performance {
+        display: grid;
+        grid-template-columns: 15em 1fr;
+        column-gap: 2.5em;
+        align-items: start;
+    }
+
+    .performance .project-meta {
+        padding-top: 0.4em;
+    }
+
+    .performance .project-summary {
+        padding-top: 0.15em;
+    }
+
+    /* Page titles start in line with the name in the header. (On a phone, the pull to the left lines them up
+       with the name in the menu bar instead.) */
+    .resume-subhead {
+        margin-left: 0;
+    }
+
+    /* Knitting: the name and credits on the left, the photos on the right, the same on every row, so a project
+       with one photo lines up under the others' first photo rather than leaving a gap in the middle. */
+    .knit,
+    .knit.knit-solo {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        grid-template-areas: "head photos";
+        column-gap: 2.5em;
+        align-items: center;
+    }
+
+    .knit .knit-head,
+    .knit.knit-solo .knit-head {
+        grid-area: head;
+        padding-left: 0;
+    }
+
+    .knit .knit-photos,
+    .knit.knit-solo .knit-photos {
+        grid-area: photos;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Phones: the name, then the screenshots, then the write-up, as before the desktop rows wrapped the text. */
+@media (max-width: 912px) {
+    .project-text {
+        display: contents;
+    }
+
+    .project-head {
+        order: 1;
+    }
+
+    .project-images {
+        order: 2;
+    }
+
+    .project-text > .project-summary {
+        order: 3;
+    }
+}
+
+/* Talks on the Work page: the title a link in the name blue, the summary under it, the recording below. */
+.talk-entry .talk-title {
+    display: block;
+    color: #2f78a8;
+    text-decoration: none;
+    font-weight: 400;
+    margin-top: 1em;
+}
+
+.talk-entry .talk-title:hover,
+.talk-entry .talk-title:focus {
+    text-decoration: underline;
+}
+
+.talk-entry .talk-body p {
+    margin: 0.4em 0 0;
+}
+
+.talk-entry .talk-media {
+    max-width: 18em;
+    margin-top: 1em;
+}
+
+/* The heading for Talks sits as far below the last job as Education does. */
+.talk-entries {
+    margin-top: 1em;
+}
+
+/* The small grey lines (stacks and credits) use Lato Regular,
+   since Lato Light's thin strokes read faint at these sizes. */
+.project-stack,
+.project-meta {
+    font-weight: 400;
 }

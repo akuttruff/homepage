@@ -24,14 +24,14 @@ const routes: RouteType[] = [
     link: '/work',
     title: 'Work',
   }, {
+    link: '/software',
+    title: 'Software',
+  }, {
     link: '/music',
     title: 'Music',
   }, {
-    link: '/talks',
-    title: 'Tech Talks',
-  }, {
-    link: '/software',
-    title: 'Software',
+    link: '/knitting',
+    title: 'Knitting',
   },
 ];
 
@@ -39,12 +39,6 @@ export interface SocialLinkType {
   url: string;
   icon: React.ReactNode;
 }
-
-const TwitterIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-twitter" viewBox="0 0 16 16">
-    <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" />
-  </svg>
-);
 
 const LinkedinIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-linkedin" viewBox="0 0 16 16">
@@ -62,9 +56,6 @@ const socialLinks: SocialLinkType[] = [
   {
     url: 'https://github.com/akuttruff',
     icon: <GithubIcon />,
-  }, {
-    url: 'https://twitter.com/amiekuttruff',
-    icon: <TwitterIcon />,
   }, {
     url: 'https://www.linkedin.com/in/amiekuttruff/',
     icon: <LinkedinIcon />,
@@ -89,11 +80,20 @@ const educationDetails: EducationDetailType[] = [
   },
 ];
 
+/** Shown on Home and in the resume's contact line. */
+export const email = 'amie.kuttruff@gmail.com';
+
 export const summary: { paragraphs: React.ReactNode[] } = {
   paragraphs: [
-    "I'm a senior software engineer working at the intersection of platform engineering and LLM tooling. I've spent the last 12+ years building production platforms including GraphQL schemas, permission systems, and large-scale frontend architecture in TypeScript, React, Ruby, and Java.",
+    "I'm a senior software engineer focused on platform engineering. Most of my career has gone into foundational work, from access control and API schemas to large-scale data migrations and shared UI libraries. Across the stack, I've modernized legacy codebases in TypeScript, React, Ruby, Java, and Clojure.",
     <>
-      In addition to my work at <Link to="/work">Zendesk</Link>, I like to experiment with open weights architecture. I&apos;ve been building multi-model coding agents, MCP servers, and software for my personal use in Rust and TypeScript.
+      Outside my work at <Link to="/work">Zendesk</Link>, I like to experiment with{' '}
+      <a href="https://en.wikipedia.org/wiki/Open_weights" target="_blank" rel="noopener noreferrer">open-weights models</a>{' '}
+      and host <Link to="/software">software for my personal use</Link> via Tailscale on my Mac Studio server.
+      I also <Link to="/knitting">knit</Link>, and <Link to="/music">play the violin</Link>.
+    </>,
+    <>
+      You can reach me at <a href={`mailto:${email}`}>{email}</a>.
     </>,
   ],
 };
@@ -101,17 +101,32 @@ export const summary: { paragraphs: React.ReactNode[] } = {
 export interface MusicDetailsType {
   title: string;
   description: string;
-  email: string;
-  emailLabel: string;
   img: string;
+  performances: PerformanceType[];
+}
+
+export interface PerformanceType {
+  title: string;
+  url: string;
+  /** Where and when, in a line of grey under the title. */
+  venue: string;
+  date: string;
+  description: string;
 }
 
 const musicDetails: MusicDetailsType = {
   title: 'Music',
-  description: 'Classical violinist available for orchestra or chamber ensemble work',
-  email: 'mailto:amie.kuttruff@gmail.com',
-  emailLabel: 'Email',
+  description: 'I\'m a classical violinist drawn to performance art and collaborations with dancers and sound artists.',
   img: violinPhoto,
+  performances: [
+    {
+      title: 'Interval / Habitat',
+      url: 'https://www.oregoncontemporary.org/chiara-giovando-show-4',
+      venue: 'Disjecta, Portland, OR',
+      date: 'November 20, 2015',
+      description: 'Byron Westbrook\'s installation of light and multi-channel sound, curated by Chiara Giovando, hosted four evenings of performances. I played in a string trio with Justin Smith and Patti King on the second night, Ensembles.',
+    },
+  ],
 };
 
 export interface TalkDetailType {
@@ -125,18 +140,18 @@ export interface TalkDetailType {
 
 const talkDetails: TalkDetailType[] = [
   {
-    title: 'DEEPEN AND DIVERSIFY THE CLOJURE COMMUNITY WITH JUNIOR ENGINEERS',
+    title: 'Deepen and Diversify the Clojure Community with Junior Engineers',
     talkSrc: 'https://2016.clojurewest.org/speakers#akuttruff',
-    location: '(Clojure/West 2016, Seattle WA)',
+    location: 'Clojure/West 2016 · Seattle, WA',
     summaryId: 'clojure-summary',
     summary: 'The simplicity of the Clojure language and the supportive, collaborative spirit of its community played a pivotal role in my success as a junior engineer. I felt frustrated with cryptic \'method_missing\' stack traces in my first years of programming, and Clojure reshaped the way I saw code and data. This talk examines elements of the language that help and hinder newcomers, ways in which teams can better support junior developers, and how companies can create value by investing in upcoming talent.',
     talkComponent: <ClojureVideo />,
   }, {
-    title: 'SCHEMA-DRIVEN DEVELOPMENT WITH GRAPH-QL AND REACT-APOLLO',
+    title: 'Schema-Driven Development with GraphQL and React Apollo',
     talkSrc: 'https://renewfinancial.com/government',
-    location: '(Renew Financial 2018, Portland OR)',
+    location: 'Renew Financial 2018 · Portland, OR',
     summaryId: 'graphql-summary',
-    summary: 'GraphQL is a query language and server-side runtime for processing queries and mutations of data. It\'s language-agnostic, and allows you to define your own type system. With GraphQL, the shape of your query matches the shape of your response data, without the over- or under-fetching of data that you get with REST APIs. Combined with Apollo-React, GraphQL is a breath of fresh air for the full-stack development landscape.',
+    summary: 'GraphQL is a query language and server-side runtime for processing queries and mutations of data. It\'s language-agnostic, and allows you to define your own type system. With GraphQL, the shape of your query matches the shape of your response data, without the over- or under-fetching of data that you get with REST APIs. Combined with React Apollo, GraphQL is a breath of fresh air for the full-stack development landscape.',
     talkComponent: <GraphQLVideo />,
   },
 ];
@@ -146,7 +161,8 @@ export interface ProjectDetailType {
   url: string;
   /** The language and main tools, in a line of grey after the name. */
   stack: string;
-  blurb: string;
+  /** Plain text, or text with links in it. */
+  blurb: React.ReactNode;
 }
 
 const projectDetails: ProjectDetailType[] = [
@@ -154,27 +170,27 @@ const projectDetails: ProjectDetailType[] = [
     title: 'Weft',
     url: 'https://github.com/akuttruff/weft',
     stack: 'Rust, MCP',
-    blurb: 'A terminal coding agent that runs local models in tandem through LM Studio. A planner writes the plan and reviews the diff, a fast worker runs the tool loop, and a small scout answers questions about the code.',
+    blurb: 'A coding agent for the terminal that plans, writes, and reviews each change using only local models.',
   }, {
     title: 'LM Chat',
     url: 'https://github.com/akuttruff/lm-chat',
     stack: 'TypeScript, React, MCP',
-    blurb: 'A desktop and mobile web client for LM Studio that lets you chat with local models from your phone over Tailscale. Replies stream in, MCP tool calls appear as cards, memory is opt-in, and everything stays on your own network.',
+    blurb: 'A web client for chatting with local LLMs from a phone.',
   }, {
     title: 'minimal-mcp-deep-research',
     url: 'https://github.com/akuttruff/minimal-mcp-deep-research',
     stack: 'TypeScript, MCP',
-    blurb: 'An MCP server for web research. It searches several queries at once through the Brave Search API, reads the top pages within robots.txt, and hands them to the model as data, with protections against prompt injection and SSRF.',
+    blurb: 'An MCP server that lets a model research the web, with protections against prompt injection and SSRF.',
   }, {
     title: 'Whetstone',
     url: 'https://github.com/akuttruff/whetstone',
     stack: 'TypeScript, React',
-    blurb: 'Interview practice reviewed by a local model, with coding, practical, design and knowledge tracks in TypeScript, Ruby, Java and Rust. Tests run in a sandbox, and each problem comes with a hint ladder and generated variants.',
+    blurb: 'Interview practice in TypeScript, Ruby, Java, and Rust, with a local model that reviews each solution and writes hints on request.',
   }, {
     title: 'Cairn',
     url: 'https://github.com/akuttruff/cairn',
     stack: 'TypeScript, React, SQLite',
-    blurb: 'A food, macro and training tracker with USDA FoodData Central lookups and a local-model coach that proposes changes to the training plan.',
+    blurb: 'A nutrition log and training planner with a local model as coach.',
   },
 ];
 
@@ -199,51 +215,54 @@ const workDetails: WorkDetailType[] = [
     alt: 'Zendesk logo',
     companyUrl: 'https://www.zendesk.com',
     company: 'ZENDESK',
-    timeRange: '(August 2021 - present)',
+    timeRange: 'Aug 2021 – present',
     title: 'Senior Software Engineer',
     descriptionItems: [
       <>
-        Co-designed Zendesk&apos;s role-based permission system (RBAC) for custom objects, covering
-        {' '}{zd('https://support.zendesk.com/hc/en-us/articles/6034260247066', 'light agents and contributors')}
-        {' '}and {zd('https://support.zendesk.com/hc/en-us/articles/11599114716570-Announcing-field-level-permissions-for-custom-objects', 'field-level permissions')};
-        {' '}authored the design doc and drove rollout across the platform
+        Led the extension of role-based permissions for {zd('https://support.zendesk.com/hc/en-us/articles/5914453843994', 'custom objects')}
+        {' '}to {zd('https://support.zendesk.com/hc/en-us/articles/6034260247066', 'light agents and contributors')},
+        {' '}giving companies control over what each support role can see and change
       </>,
       <>
-        Designed the GraphQL schema serving {zd('https://support.zendesk.com/hc/en-us/articles/5914453843994', 'custom objects')}
-        {' '}through the platform data graph in TypeScript, Java, and Ruby
+        Set the technical direction for {zd('https://support.zendesk.com/hc/en-us/articles/11599114716570-Announcing-field-level-permissions-for-custom-objects', 'field-level permissions')},
+        {' '}and extended the Scala permissions service to support end-user access across every type of data
       </>,
       <>
-        Led migration tooling for {zd('https://developer.zendesk.com/documentation/custom-data/custom-objects/migrating/introduction/', 'moving legacy custom objects')}
-        {' '}to the new platform — export tool, account banners, and re-export flow
+        Built {zd('https://support.zendesk.com/hc/en-us/articles/10689819118746-Defining-parent-child-relationships-for-custom-objects#topic_sl2_2kf_2jc', 'roll-up fields')},
+        {' '}which total or count a record&apos;s related records, across the Rails data model and the React admin UI
       </>,
       <>
-        Contributed to the type-ahead record picker for {zd('https://support.zendesk.com/hc/en-us/articles/4591924111770', 'lookup relationship fields')},
-        {' '}including its server-side filtering; fixed security issues and added end-to-end test coverage for the schema
+        Created the export experience that lets customers move
+        {' '}{zd('https://developer.zendesk.com/documentation/custom-data/custom-objects/migrating/introduction/', 'legacy custom objects')}
+        {' '}to the new version before the old one is retired
       </>,
-      'Co-authored RFCs and design docs for autonumbering and dynamic filtering; contributed to the shared field-management React component library used across the platform',
+      'Implemented filtering of record search fields by each ticket\'s context, across the Java GraphQL API and the agent and help center interfaces',
+      'Contributed to the shared field-management React component library used across Zendesk',
     ],
   }, {
     img: skywardLogo,
     alt: 'Skyward logo',
     companyUrl: 'https://techcrunch.com/2017/02/16/verizon-buys-skyward-a-drone-operations-company/',
     company: 'SKYWARD',
-    timeRange: '(July 2018 - August 2021)',
+    timeRange: 'Jul 2018 – Aug 2021',
     title: 'Senior Front End Engineer',
     descriptionItems: [
-      'Led the migration of the Skyward Cloud Platform from AngularJS to React/Redux with TypeScript, improving performance and maintainability for a drone-operations platform at scale',
-      'Architected new features with React hooks, Apollo Client, and TypeScript; optimized state management for large-scale data visualizations and implemented comprehensive unit and E2E test coverage',
-      'Introduced strict TypeScript and improved the CI/CD pipeline, establishing coding standards adopted across the frontend team',
+      'Implemented OAuth single sign-on for the Skyward Cloud Platform',
+      'Led the migration of the Skyward Cloud Platform from AngularJS to React/Redux, improving performance and maintainability for a commercial drone operations platform at scale',
+      'Architected new features with React hooks and Apollo Client, and optimized state management for large-scale data visualizations',
+      'Implemented comprehensive unit and E2E test coverage for the frontend',
+      'Improved the CI/CD pipeline and established coding standards adopted across the frontend team',
     ],
   }, {
     img: renewLogo,
     alt: 'Renew Financial logo',
     companyUrl: 'https://renewfinancial.com/',
     company: 'RENEW FINANCIAL',
-    timeRange: '(October 2017 - June 2018)',
+    timeRange: 'Oct 2017 – Jun 2018',
     title: 'Software Engineer II',
     descriptionItems: [
       'Migrated Renew Financial UI from AngularJS to React/Redux with TypeScript, delivering a responsive experience across mobile and desktop',
-      'Built a reusable component library with Storybook, adopted across product teams, and drove adoption of TypeScript strict mode and Jest test coverage',
+      'Built a reusable component library with Storybook, used across product teams, and drove adoption of TypeScript strict mode and Jest test coverage',
       'Optimized the build pipeline and automated E2E testing with Cypress, shortening release cycles',
     ],
   }, {
@@ -251,8 +270,8 @@ const workDetails: WorkDetailType[] = [
     alt: 'Jama Software logo',
     companyUrl: 'https://www.jamasoftware.com',
     company: 'JAMA SOFTWARE',
-    timeRange: '(February 2016 - October 2017)',
-    title: 'Software Engineer, Mid-Level',
+    timeRange: 'Feb 2016 – Oct 2017',
+    title: 'Software Engineer',
     descriptionItems: [
       'Developed autoscaled microservices on AWS ECS with Java and Spring Boot, and built the automated CI/CD pipelines behind them',
       'Refactored Jama\'s legacy codebase from Java/EXT.js to React/Redux with TypeScript, improving performance and maintainability of the requirements-management product',
@@ -263,12 +282,12 @@ const workDetails: WorkDetailType[] = [
     alt: 'Little Bird logo',
     companyUrl: 'https://techcrunch.com/2016/11/17/sprinklr-acquires-littlebird-a-tool-for-finding-experts-on-anything-via-twitter',
     company: 'LITTLE BIRD',
-    timeRange: '(January 2014 - December 2015)',
+    timeRange: 'Jan 2014 – Dec 2015',
     title: 'Software Engineer',
     descriptionItems: [
-      'Full-stack developer for network graph analysis software: Ruby on Rails backend, Clojure/ClojureScript frontend, React.js UI',
-      'Implemented data visualization features with D3 and Gephi; built a PostgreSQL- and MongoDB-backed feature set for the analysis engine',
-      'Created the team\'s automated browser testing framework and established Git workflow and CI practices',
+      'Built network graph analysis software across the stack, with a Ruby on Rails backend, a Clojure/ClojureScript frontend, and a React.js UI',
+      'Implemented data visualization features with D3 and Gephi, and built a feature set for the analysis engine backed by PostgreSQL and MongoDB',
+      'Created the team\'s automated browser testing framework and established its Git workflow and CI practices',
     ],
   },
 ];

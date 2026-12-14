@@ -32,10 +32,10 @@ export interface ProjectImageType {
   height: number;
 }
 
-/** A phone screenshot, 860 by 1864. */
-const phone = (src: string, alt: string): ProjectImageType => ({ src, alt, width: 860, height: 1864 });
-/** A desktop screenshot, 1600 wide by the given height. */
-const desktop = (src: string, alt: string, height = 1050): ProjectImageType => ({ src, alt, width: 1600, height });
+/** A phone screenshot, 520 by 1128: about twice the size it shows at on a desktop, and three times on a phone. */
+const phone = (src: string, alt: string): ProjectImageType => ({ src, alt, width: 520, height: 1128 });
+/** A desktop screenshot, 1120 wide by the given height: about twice the size it shows at. */
+const desktop = (src: string, alt: string, height = 735): ProjectImageType => ({ src, alt, width: 1120, height });
 
 export interface ProjectDetailType {
   title: string;
@@ -58,7 +58,7 @@ export interface ProjectDetailType {
 const lmChatPhones: ProjectImageType[] = [
   phone(lmChatThread, 'LM Chat: a question, the model\'s thinking as a row, the MCP tools it called as cards, then the reply'),
   phone(lmChatReply, 'LM Chat: a reply in Markdown, then what the turn cost in time and tokens'),
-  phone(lmChatChats, 'LM Chat: the chat list with folders, stars and search'),
+  phone(lmChatChats, 'LM Chat: the chat list with folders, stars, and search'),
 ];
 const lmChatWide: ProjectImageType = desktop(lmChatDesktop, 'LM Chat on a desktop: the chat list in a sidebar beside a thread with tool calls');
 
@@ -75,17 +75,17 @@ const orreryPhones: ProjectImageType[] = [
 ];
 
 const barometerPhones: ProjectImageType[] = [
-  phone(barometerMonitors, 'Barometer: how many monitors stand at alert, warn, no data and OK, then the triggered ones'),
-  phone(barometerTiles, 'Barometer: every monitor as a tile coloured by its status, grouped by apps, services, model and Mac'),
-  phone(barometerGraphs, 'Barometer: health-check latency, errors logged and memory over the last six hours'),
+  phone(barometerMonitors, 'Barometer: how many monitors stand at alert, warn, no data, and OK, then the triggered ones'),
+  phone(barometerTiles, 'Barometer: every monitor as a tile coloured by its status, grouped by apps, services, model, and Mac'),
+  phone(barometerGraphs, 'Barometer: health-check latency, errors logged, and memory over the last six hours'),
 ];
 
-const weftPlanShot: ProjectImageType = { src: weftPlan, alt: 'Weft\'s plan for a task, waiting for approval: what was asked for, what will change, a choice to confirm, and the Done when list', width: 860, height: 1112 };
-const weftResultShot: ProjectImageType = { src: weftResult, alt: 'Weft\'s result card: plan complete, each Done when line with the test that covers it, checks passed, review approved', width: 860, height: 1112 };
+const weftPlanShot: ProjectImageType = { src: weftPlan, alt: 'Weft\'s plan for a task, waiting for approval: what was asked for, what will change, a choice to confirm, and the Done when list', width: 520, height: 673 };
+const weftResultShot: ProjectImageType = { src: weftResult, alt: 'Weft\'s result card: plan complete, each Done when line with the test that covers it, checks passed, review approved', width: 520, height: 673 };
 
 const projectDetails: ProjectDetailType[] = [
   {
-    title: 'LM CHAT',
+    title: 'LM Chat',
     repoUrl: 'https://github.com/akuttruff/lm-chat',
     repoLabel: 'github.com/akuttruff/lm-chat',
     icon: lmChatIcon,
@@ -98,7 +98,7 @@ const projectDetails: ProjectDetailType[] = [
         LM Chat talks to a local model running on a home computer from a phone. A Node process proxies the
         user&apos;s conversation to the model server, which then streams the reply into SQLite as it arrives, so a
         locked phone doesn&apos;t interrupt the conversation. Every message contains the user&apos;s reasoning
-        preferences, the MCP tool calls and the model&apos;s token counts. It can optionally persist memories of the
+        preferences, the MCP tool calls, and the model&apos;s token counts. It can optionally persist memories of the
         user via
         {' '}
         <a href="https://github.com/akuttruff/lm-memory-mcp" target="_blank" rel="noopener noreferrer">lm-memory-mcp</a>
@@ -106,7 +106,7 @@ const projectDetails: ProjectDetailType[] = [
       </>
     ),
   }, {
-    title: 'WEFT',
+    title: 'Weft',
     repoUrl: 'https://github.com/akuttruff/weft',
     repoLabel: 'github.com/akuttruff/weft',
     icon: weftIcon,
@@ -123,19 +123,18 @@ const projectDetails: ProjectDetailType[] = [
         plans each task and reviews the diff.
         {' '}
         <a href="https://huggingface.co/Qwen/Qwen3.5-122B-A10B" target="_blank" rel="noopener noreferrer">Qwen3.5‑122B‑A10B</a>
-        , a mixture-of-experts model, does the work with file, search and shell tools.
+        , a mixture-of-experts model, does the work with file, search, and shell tools.
         {' '}
         <a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener noreferrer">Qwen3.5‑9B</a>
         {' '}
-        acts as a scout that the planner and worker models can ask where things live in the code. It searches and
-        reads the project itself, and answers in paths and line numbers rather than whole files. All three are served by LM Studio on my
-        Mac. Weft leverages tools from MCP servers, and every session is written to disk and can be
+        acts as a scout that the planner and worker models can ask where things live in the code. All three are
+        served by LM Studio on my Mac. Weft leverages tools from MCP servers, and every session is written to disk and can be
         resumed. When a conversation nears the context window, the earlier tasks are compacted into
         a summary.
       </>
     ),
   }, {
-    title: 'WHETSTONE',
+    title: 'Whetstone',
     repoUrl: 'https://github.com/akuttruff/whetstone',
     repoLabel: 'github.com/akuttruff/whetstone',
     icon: whetstoneIcon,
@@ -150,15 +149,15 @@ const projectDetails: ProjectDetailType[] = [
         {' '}
         <a href="https://codemirror.net" target="_blank" rel="noopener noreferrer">CodeMirror</a>
         {' '}
-        editor and run against real tests in a sandbox, in TypeScript, Ruby, Java or Rust. A local model reviews
+        editor and run against real tests in a sandbox, in TypeScript, Ruby, Java, or Rust. A local model reviews
         each draft and scores it. When you&apos;re stuck, it writes a hint ladder that goes from a gentle nudge to a
-        full plan. When you&apos;re ready to move on, it writes a new problem on the same pattern, easier, similar or
+        full plan. When you&apos;re ready to move on, it writes a new problem on the same pattern, easier, similar, or
         harder than the last. Primers and step-through visualizations explain the core techniques, and reference
         links back up the knowledge questions.
       </>
     ),
   }, {
-    title: 'CAIRN',
+    title: 'Cairn',
     repoUrl: 'https://github.com/akuttruff/cairn',
     repoLabel: 'github.com/akuttruff/cairn',
     icon: cairnIcon,
@@ -183,7 +182,7 @@ const projectDetails: ProjectDetailType[] = [
       </>
     ),
   }, {
-    title: 'ORRERY',
+    title: 'Orrery',
     repoUrl: 'https://github.com/akuttruff/orrery',
     repoLabel: 'github.com/akuttruff/orrery',
     icon: orreryIcon,
@@ -193,7 +192,7 @@ const projectDetails: ProjectDetailType[] = [
     summaryId: 'orrery-summary',
     summary: (
       <>
-        Orrery casts transits, forecasts and birth charts. The server keeps
+        Orrery casts transits, forecasts, and birth charts. The server keeps
         {' '}
         <a href="https://github.com/akuttruff/astro-mcp" target="_blank" rel="noopener noreferrer">astro-mcp</a>
         , a Python ephemeris server, running over stdio and calls it directly. Every position in a chart is computed
@@ -205,7 +204,7 @@ const projectDetails: ProjectDetailType[] = [
       </>
     ),
   }, {
-    title: 'BAROMETER',
+    title: 'Barometer',
     repoUrl: 'https://github.com/akuttruff/barometer',
     repoLabel: 'github.com/akuttruff/barometer',
     icon: barometerIcon,
@@ -214,7 +213,7 @@ const projectDetails: ProjectDetailType[] = [
     onPhone: barometerPhones.slice(0, 1),
     summaryId: 'barometer-summary',
     hidden: true,
-    summary: 'Barometer is a monitoring board for these apps, the model server they share and the Mac they run on. Once a minute, the server checks each app\'s health route and launchd log, and looks at memory pressure, disk space, Tailscale and last night\'s database backups. Every ten minutes it also sends the model a short test prompt to see how quickly it answers. The samples are kept in SQLite and drawn as SVG graphs covering the last hour, day or week.',
+    summary: 'Barometer is a monitoring board for these apps, the model server they share, and the Mac they run on. Once a minute, the server checks each app\'s health route and launchd log, and looks at memory pressure, disk space, Tailscale, and last night\'s database backups. Every ten minutes it also sends the model a short test prompt to see how quickly it answers. The samples are kept in SQLite and drawn as SVG graphs covering the last hour, day, or week.',
   },
 ];
 

@@ -27,12 +27,20 @@ const ProjectDetail = ({ detail, first = false }: ProjectDetailProps) => {
 
   return (
     <div className="col project">
-      <div className="project-title">
-        <img src={icon} alt="" className="project-icon" width={180} height={180} />
-        <a href={repoUrl} target="_blank" rel="noopener noreferrer">{title}</a>
+      <div className="project-text">
+        <div className="project-head">
+          <div className="project-title">
+            <img src={icon} alt="" className="project-icon" width={180} height={180} />
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer">{title}</a>
+          </div>
+          <div className="project-meta">
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="project-repo">{repoLabel}</a>
+            <span aria-hidden="true">{' · '}</span>
+            <span className="project-stack">{stack}</span>
+          </div>
+        </div>
+        <div id={summaryId} className="project-summary">{summary}</div>
       </div>
-      <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="project-repo">{repoLabel}</a>
-      <div className="project-stack">{stack}</div>
       <div className={`project-images ${images.length > 1 ? 'project-images-row' : ''}`}>
         {images.map(({
           src, alt, width, height,
@@ -49,7 +57,6 @@ const ProjectDetail = ({ detail, first = false }: ProjectDetailProps) => {
           </a>
         ))}
       </div>
-      <div id={summaryId} className="project-summary">{summary}</div>
     </div>
   );
 };
