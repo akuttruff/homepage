@@ -40,7 +40,8 @@ const font = (weight) => {
 };
 
 const loadData = async () => {
-  const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
+  // No hot-reload socket, so this can run beside a dev server (which runs this script for its own resume link).
+  const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom' });
   try {
     return await vite.ssrLoadModule('/src/data/index.tsx');
   } finally {
