@@ -174,12 +174,12 @@ const projectDetails: ProjectDetailType[] = [
     title: 'Whetstone',
     url: 'https://github.com/akuttruff/whetstone',
     stack: 'TypeScript, React',
-    blurb: 'Interview practice reviewed by a local model, with coding, practical, design and knowledge tracks in TypeScript, Ruby, Java and Rust. Tests run in a sandbox, and each problem comes with a hint ladder and generated variants.',
+    blurb: 'Interview practice reviewed by a local model, with coding, practical, design, and knowledge tracks in TypeScript, Ruby, Java, and Rust. Tests run in a sandbox, and each problem comes with a hint ladder and generated variants.',
   }, {
     title: 'Cairn',
     url: 'https://github.com/akuttruff/cairn',
     stack: 'TypeScript, React, SQLite',
-    blurb: 'A food, macro and training tracker with USDA FoodData Central lookups and a local-model coach that proposes changes to the training plan.',
+    blurb: 'A food, macro, and training tracker with USDA FoodData Central lookups and a local-model coach that proposes changes to the training plan.',
   },
 ];
 

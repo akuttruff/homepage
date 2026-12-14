@@ -58,7 +58,7 @@ export interface ProjectDetailType {
 const lmChatPhones: ProjectImageType[] = [
   phone(lmChatThread, 'LM Chat: a question, the model\'s thinking as a row, the MCP tools it called as cards, then the reply'),
   phone(lmChatReply, 'LM Chat: a reply in Markdown, then what the turn cost in time and tokens'),
-  phone(lmChatChats, 'LM Chat: the chat list with folders, stars and search'),
+  phone(lmChatChats, 'LM Chat: the chat list with folders, stars, and search'),
 ];
 const lmChatWide: ProjectImageType = desktop(lmChatDesktop, 'LM Chat on a desktop: the chat list in a sidebar beside a thread with tool calls');
 
@@ -75,9 +75,9 @@ const orreryPhones: ProjectImageType[] = [
 ];
 
 const barometerPhones: ProjectImageType[] = [
-  phone(barometerMonitors, 'Barometer: how many monitors stand at alert, warn, no data and OK, then the triggered ones'),
-  phone(barometerTiles, 'Barometer: every monitor as a tile coloured by its status, grouped by apps, services, model and Mac'),
-  phone(barometerGraphs, 'Barometer: health-check latency, errors logged and memory over the last six hours'),
+  phone(barometerMonitors, 'Barometer: how many monitors stand at alert, warn, no data, and OK, then the triggered ones'),
+  phone(barometerTiles, 'Barometer: every monitor as a tile coloured by its status, grouped by apps, services, model, and Mac'),
+  phone(barometerGraphs, 'Barometer: health-check latency, errors logged, and memory over the last six hours'),
 ];
 
 const weftPlanShot: ProjectImageType = { src: weftPlan, alt: 'Weft\'s plan for a task, waiting for approval: what was asked for, what will change, a choice to confirm, and the Done when list', width: 860, height: 1112 };
@@ -98,7 +98,7 @@ const projectDetails: ProjectDetailType[] = [
         LM Chat talks to a local model running on a home computer from a phone. A Node process proxies the
         user&apos;s conversation to the model server, which then streams the reply into SQLite as it arrives, so a
         locked phone doesn&apos;t interrupt the conversation. Every message contains the user&apos;s reasoning
-        preferences, the MCP tool calls and the model&apos;s token counts. It can optionally persist memories of the
+        preferences, the MCP tool calls, and the model&apos;s token counts. It can optionally persist memories of the
         user via
         {' '}
         <a href="https://github.com/akuttruff/lm-memory-mcp" target="_blank" rel="noopener noreferrer">lm-memory-mcp</a>
@@ -123,7 +123,7 @@ const projectDetails: ProjectDetailType[] = [
         plans each task and reviews the diff.
         {' '}
         <a href="https://huggingface.co/Qwen/Qwen3.5-122B-A10B" target="_blank" rel="noopener noreferrer">Qwen3.5‑122B‑A10B</a>
-        , a mixture-of-experts model, does the work with file, search and shell tools.
+        , a mixture-of-experts model, does the work with file, search, and shell tools.
         {' '}
         <a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener noreferrer">Qwen3.5‑9B</a>
         {' '}
@@ -150,9 +150,9 @@ const projectDetails: ProjectDetailType[] = [
         {' '}
         <a href="https://codemirror.net" target="_blank" rel="noopener noreferrer">CodeMirror</a>
         {' '}
-        editor and run against real tests in a sandbox, in TypeScript, Ruby, Java or Rust. A local model reviews
+        editor and run against real tests in a sandbox, in TypeScript, Ruby, Java, or Rust. A local model reviews
         each draft and scores it. When you&apos;re stuck, it writes a hint ladder that goes from a gentle nudge to a
-        full plan. When you&apos;re ready to move on, it writes a new problem on the same pattern, easier, similar or
+        full plan. When you&apos;re ready to move on, it writes a new problem on the same pattern, easier, similar, or
         harder than the last. Primers and step-through visualizations explain the core techniques, and reference
         links back up the knowledge questions.
       </>
@@ -193,7 +193,7 @@ const projectDetails: ProjectDetailType[] = [
     summaryId: 'orrery-summary',
     summary: (
       <>
-        Orrery casts transits, forecasts and birth charts. The server keeps
+        Orrery casts transits, forecasts, and birth charts. The server keeps
         {' '}
         <a href="https://github.com/akuttruff/astro-mcp" target="_blank" rel="noopener noreferrer">astro-mcp</a>
         , a Python ephemeris server, running over stdio and calls it directly. Every position in a chart is computed
@@ -214,7 +214,7 @@ const projectDetails: ProjectDetailType[] = [
     onPhone: barometerPhones.slice(0, 1),
     summaryId: 'barometer-summary',
     hidden: true,
-    summary: 'Barometer is a monitoring board for these apps, the model server they share and the Mac they run on. Once a minute, the server checks each app\'s health route and launchd log, and looks at memory pressure, disk space, Tailscale and last night\'s database backups. Every ten minutes it also sends the model a short test prompt to see how quickly it answers. The samples are kept in SQLite and drawn as SVG graphs covering the last hour, day or week.',
+    summary: 'Barometer is a monitoring board for these apps, the model server they share, and the Mac they run on. Once a minute, the server checks each app\'s health route and launchd log, and looks at memory pressure, disk space, Tailscale, and last night\'s database backups. Every ten minutes it also sends the model a short test prompt to see how quickly it answers. The samples are kept in SQLite and drawn as SVG graphs covering the last hour, day, or week.',
   },
 ];
 
