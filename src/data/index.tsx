@@ -85,7 +85,7 @@ const educationDetails: EducationDetailType[] = [
 
 export const summary: { paragraphs: React.ReactNode[] } = {
   paragraphs: [
-    "I'm a senior software engineer who builds platforms and LLM tooling. I've spent most of my career designing the systems that other teams build on — access control, API schemas, large-scale data migrations, and shared UI libraries. I've modernized legacy codebases across the stack in TypeScript, React, Ruby, Java, and Clojure.",
+    "I'm a senior software engineer who builds platforms and LLM tooling. I've spent most of my career designing the systems that other teams build on, such as access control, API schemas, large-scale data migrations, and shared UI libraries. I've modernized legacy codebases across the stack in TypeScript, React, Ruby, Java, and Clojure.",
     <>
       Outside my work at <Link to="/work">Zendesk</Link>, I like to experiment with{' '}
       <a href="https://en.wikipedia.org/wiki/Open_weights" target="_blank" rel="noopener noreferrer">open-weights models</a>{' '}
@@ -104,9 +104,9 @@ export interface MusicDetailsType {
 
 const musicDetails: MusicDetailsType = {
   title: 'Music',
-  description: 'Classical violinist available for orchestra or chamber ensemble work',
+  description: 'I\'m a classical violinist, available for orchestra and chamber ensemble work.',
   email: 'mailto:amie.kuttruff@gmail.com',
-  emailLabel: 'Email',
+  emailLabel: 'Email me',
   img: violinPhoto,
 };
 
@@ -121,18 +121,18 @@ export interface TalkDetailType {
 
 const talkDetails: TalkDetailType[] = [
   {
-    title: 'DEEPEN AND DIVERSIFY THE CLOJURE COMMUNITY WITH JUNIOR ENGINEERS',
+    title: 'Deepen and Diversify the Clojure Community with Junior Engineers',
     talkSrc: 'https://2016.clojurewest.org/speakers#akuttruff',
-    location: '(Clojure/West 2016, Seattle WA)',
+    location: 'Clojure/West 2016 · Seattle, WA',
     summaryId: 'clojure-summary',
     summary: 'The simplicity of the Clojure language and the supportive, collaborative spirit of its community played a pivotal role in my success as a junior engineer. I felt frustrated with cryptic \'method_missing\' stack traces in my first years of programming, and Clojure reshaped the way I saw code and data. This talk examines elements of the language that help and hinder newcomers, ways in which teams can better support junior developers, and how companies can create value by investing in upcoming talent.',
     talkComponent: <ClojureVideo />,
   }, {
-    title: 'SCHEMA-DRIVEN DEVELOPMENT WITH GRAPH-QL AND REACT-APOLLO',
+    title: 'Schema-Driven Development with GraphQL and React Apollo',
     talkSrc: 'https://renewfinancial.com/government',
-    location: '(Renew Financial 2018, Portland OR)',
+    location: 'Renew Financial 2018 · Portland, OR',
     summaryId: 'graphql-summary',
-    summary: 'GraphQL is a query language and server-side runtime for processing queries and mutations of data. It\'s language-agnostic, and allows you to define your own type system. With GraphQL, the shape of your query matches the shape of your response data, without the over- or under-fetching of data that you get with REST APIs. Combined with Apollo-React, GraphQL is a breath of fresh air for the full-stack development landscape.',
+    summary: 'GraphQL is a query language and server-side runtime for processing queries and mutations of data. It\'s language-agnostic, and allows you to define your own type system. With GraphQL, the shape of your query matches the shape of your response data, without the over- or under-fetching of data that you get with REST APIs. Combined with React Apollo, GraphQL is a breath of fresh air for the full-stack development landscape.',
     talkComponent: <GraphQLVideo />,
   },
 ];

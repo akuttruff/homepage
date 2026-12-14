@@ -59,10 +59,6 @@ img {
     padding: 20px 0
 }
 
-.talk-title {
-    padding-bottom: 1em;
-}
-
 .header {
     margin: 0 auto;
     padding-top: 1em;
@@ -257,26 +253,6 @@ img {
     white-space: nowrap;
 }
 
-/* Jobs sit closer together now that their headings are one line. */
-.job + .job {
-    margin-top: 1.5em;
-    padding-top: 0.5em;
-}
-
-/* Links in a job's bullets read as text, with a light underline that turns blue on hover. */
-.job .description a {
-    color: inherit;
-    font-weight: inherit;
-    text-decoration-color: #bbb;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
-}
-
-.job .description a:hover {
-    color: #3d92c9;
-    text-decoration-color: #3d92c9;
-}
-
 /* The bullets sit close under their heading. */
 .job .description ul {
     margin-top: 0.5em;
@@ -290,14 +266,33 @@ img {
     font-weight: 400;
 }
 
-.description a, .edu a {
-    font-weight: 400;
+/* Links inside running text read as text, with a light underline that turns blue on hover. */
+.description a, .project-intro a, .project-summary a {
+    color: inherit;
+    font-weight: inherit;
     text-decoration: underline;
-    color: #3d92c9;
+    text-decoration-color: #bbb;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
 }
 
-.description a:hover, .edu a:hover {
+.description a:hover, .description a:focus,
+.project-intro a:hover, .project-intro a:focus,
+.project-summary a:hover, .project-summary a:focus {
     color: #3d92c9;
+    text-decoration-color: #3d92c9;
+}
+
+/* Links that name something (a school, a project, a designer) stay blue, underlined on hover. */
+.edu a, .selected-projects li > a {
+    color: #3d92c9;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.edu a:hover, .edu a:focus,
+.selected-projects li > a:hover, .selected-projects li > a:focus {
+    text-decoration: underline;
 }
 
 .col {
@@ -305,26 +300,14 @@ img {
     flex-direction: column;
 }
 
-#graph-ql {
-    padding-top: 30px;
-    padding-bottom: 20px;
-}
-
 .project-intro {
     font-size: 1.2em;
     color: #444;
     line-height: 1.4em;
-    letter-spacing: 1.1px;
     margin: 1.5em 0 0;
     /* The same soft rule as under the page title, closing the intro before the projects. */
     padding-bottom: 2em;
     border-bottom: 1px solid #eee;
-}
-
-.project-intro a, .project-summary a {
-    font-weight: 400;
-    text-decoration: underline;
-    color: #3d92c9;
 }
 
 .project {
@@ -428,7 +411,40 @@ img {
     font-size: 1.2em;
     color: #444;
     line-height: 1.4em;
+}
+
+/* The repo and the stack, or a talk's venue, on one grey line under the name. */
+.project-meta {
+    color: #666;
+    font-size: 0.95em;
     letter-spacing: 1.1px;
+    padding: 0.3em 0 1.2em;
+}
+
+.project-meta .project-repo,
+.project-meta .project-stack {
+    display: inline;
+    font-size: inherit;
+    padding: 0;
+}
+
+/* A talk's poster or video, the full width of the column. */
+.talk-media img,
+.talk-media video {
+    display: block;
+    width: 100%;
+    border-radius: 4px;
+}
+
+/* Music: the photo, then a few sentences under it. */
+.music-photo {
+    display: block;
+    margin-top: 1.5em;
+    border-radius: 4px;
+}
+
+.music-text p {
+    margin: 1em 0 0;
 }
 
 @media (min-width: 913px) {

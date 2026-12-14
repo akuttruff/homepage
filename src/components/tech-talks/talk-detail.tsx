@@ -24,10 +24,12 @@ const TalkDetail = ({ detail }: TalkDetailProps) => {
   } = detail;
 
   return (
-    <div className="col talk">
-      {talkComponent}
-      <div className="talk-title">{title}</div>
-      <a href={talkSrc} target="_blank" rel="noopener noreferrer" className="work-link">{location}</a>
+    <div className="col project talk">
+      <div className="project-title">
+        <a href={talkSrc} target="_blank" rel="noopener noreferrer">{title}</a>
+      </div>
+      <div className="project-meta talk-venue">{location}</div>
+      <div className="talk-media">{talkComponent}</div>
       <div id={summaryId} className="project-summary">{summary}</div>
     </div>
   );

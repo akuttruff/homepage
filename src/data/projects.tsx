@@ -85,7 +85,7 @@ const weftResultShot: ProjectImageType = { src: weftResult, alt: 'Weft\'s result
 
 const projectDetails: ProjectDetailType[] = [
   {
-    title: 'LM CHAT',
+    title: 'LM Chat',
     repoUrl: 'https://github.com/akuttruff/lm-chat',
     repoLabel: 'github.com/akuttruff/lm-chat',
     icon: lmChatIcon,
@@ -106,7 +106,7 @@ const projectDetails: ProjectDetailType[] = [
       </>
     ),
   }, {
-    title: 'WEFT',
+    title: 'Weft',
     repoUrl: 'https://github.com/akuttruff/weft',
     repoLabel: 'github.com/akuttruff/weft',
     icon: weftIcon,
@@ -135,7 +135,7 @@ const projectDetails: ProjectDetailType[] = [
       </>
     ),
   }, {
-    title: 'WHETSTONE',
+    title: 'Whetstone',
     repoUrl: 'https://github.com/akuttruff/whetstone',
     repoLabel: 'github.com/akuttruff/whetstone',
     icon: whetstoneIcon,
@@ -158,7 +158,7 @@ const projectDetails: ProjectDetailType[] = [
       </>
     ),
   }, {
-    title: 'CAIRN',
+    title: 'Cairn',
     repoUrl: 'https://github.com/akuttruff/cairn',
     repoLabel: 'github.com/akuttruff/cairn',
     icon: cairnIcon,
@@ -183,7 +183,7 @@ const projectDetails: ProjectDetailType[] = [
       </>
     ),
   }, {
-    title: 'ORRERY',
+    title: 'Orrery',
     repoUrl: 'https://github.com/akuttruff/orrery',
     repoLabel: 'github.com/akuttruff/orrery',
     icon: orreryIcon,
@@ -205,7 +205,7 @@ const projectDetails: ProjectDetailType[] = [
       </>
     ),
   }, {
-    title: 'BAROMETER',
+    title: 'Barometer',
     repoUrl: 'https://github.com/akuttruff/barometer',
     repoLabel: 'github.com/akuttruff/barometer',
     icon: barometerIcon,

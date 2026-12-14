@@ -59,7 +59,7 @@ const Hamburger = ({ isOpen, setIsOpen }: HamburgerProps) => {
       role="button"
       tabIndex={0}
     >
-      <h2 className="bio">Amie Kuttruff </h2>
+      <h2 className="bio">Amie Kuttruff</h2>
 
       {isOpen ? <CloseIcon /> : <MenuIcon />}
       { isOpen ? (
@@ -75,7 +75,7 @@ const Hamburger = ({ isOpen, setIsOpen }: HamburgerProps) => {
 const DesktopSidebar = () => (
   <div className="sidebar">
     <header className="header">
-      <h1 className="name">Amie Kuttruff </h1>
+      <h1 className="name">Amie Kuttruff</h1>
       <h2 className="bio">Software engineer, violinist, knitter.</h2>
       <Routes routes={routes} />
       <SocialLinks socialLinks={socialLinks} />

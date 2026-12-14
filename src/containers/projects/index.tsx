@@ -7,7 +7,7 @@ const Projects = () => (
     <Sidebar />
     <div className="content">
       <div className="resume">
-        <h1 className="resume-subhead">Projects</h1>
+        <h1 className="resume-subhead">Software</h1>
         <p className="project-intro">
           A collection of software projects that I serve via
           {' '}

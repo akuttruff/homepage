@@ -7,7 +7,7 @@ const TechTalks = () => (
     <Sidebar />
     <div className="content">
       <div className="resume">
-        <h1 className="resume-subhead">Talks</h1>
+        <h1 className="resume-subhead">Tech Talks</h1>
         <TalkList talkDetails={talkDetails} />
       </div>
     </div>

@@ -1,7 +1,7 @@
 import Sidebar from '../sidebar';
 import { musicDetails } from '../../data';
 
-const Music = () => {
+const Music = (): React.JSX.Element => {
   const {
     title,
     description,
@@ -16,22 +16,20 @@ const Music = () => {
       <div className="content">
         <div className="resume">
           <h1 className="resume-subhead">{title}</h1>
-          <ul className="description">
-            <li>{description}</li>
-            <li>
-              <a href={email}>
-                {emailLabel}
-              </a>
-              {' '}
-              for more information
-            </li>
-          </ul>
           <img
             src={img}
             alt="Outdoor string trio concert at Breitenbush Hot Springs, Oregon"
-            className="title"
+            className="music-photo"
             width="100%"
           />
+          <div className="description music-text">
+            <p>{description}</p>
+            <p>
+              <a href={email}>{emailLabel}</a>
+              {' '}
+              for more information.
+            </p>
+          </div>
         </div>
       </div>
     </div>
