@@ -202,22 +202,24 @@ const workDetails: WorkDetailType[] = [
       <>
         Co-designed Zendesk&apos;s role-based permission system (RBAC) for custom objects, covering
         {' '}{zd('https://support.zendesk.com/hc/en-us/articles/6034260247066', 'light agents and contributors')}
-        {' '}and {zd('https://support.zendesk.com/hc/en-us/articles/11599114716570-Announcing-field-level-permissions-for-custom-objects', 'field-level permissions')};
-        {' '}authored the design doc and drove rollout across the platform
+        {' '}as well as {zd('https://support.zendesk.com/hc/en-us/articles/11599114716570-Announcing-field-level-permissions-for-custom-objects', 'field-level permissions')},
+        {' '}and led its rollout across the platform
       </>,
       <>
         Designed the GraphQL schema serving {zd('https://support.zendesk.com/hc/en-us/articles/5914453843994', 'custom objects')}
         {' '}through the platform data graph in TypeScript, Java, and Ruby
       </>,
       <>
-        Led migration tooling for {zd('https://developer.zendesk.com/documentation/custom-data/custom-objects/migrating/introduction/', 'moving legacy custom objects')}
-        {' '}to the new platform — export tool, account banners, and re-export flow
+        Led the migration tooling for {zd('https://developer.zendesk.com/documentation/custom-data/custom-objects/migrating/introduction/', 'moving legacy custom objects')},
+        {' '}including the export tool, the account banners, and the re-export flow
       </>,
       <>
         Contributed to the type-ahead record picker for {zd('https://support.zendesk.com/hc/en-us/articles/4591924111770', 'lookup relationship fields')},
-        {' '}including its server-side filtering; fixed security issues and added end-to-end test coverage for the schema
+        {' '}including its server-side filtering
       </>,
-      'Co-authored RFCs and design docs for autonumbering and dynamic filtering; contributed to the shared field-management React component library used across the platform',
+      'Fixed security issues in the schema and added end-to-end test coverage for it',
+      'Co-authored RFCs and design docs for autonumbering and dynamic filtering',
+      'Contributed to the shared field-management React component library used across the platform',
     ],
   }, {
     img: skywardLogo,
@@ -229,7 +231,8 @@ const workDetails: WorkDetailType[] = [
     descriptionItems: [
       'Implemented OAuth single sign-on for the Skyward Cloud Platform',
       'Led the migration of the Skyward Cloud Platform from AngularJS to React/Redux, improving performance and maintainability for a commercial drone operations platform at scale',
-      'Architected new features with React hooks and Apollo Client; optimized state management for large-scale data visualizations and implemented comprehensive unit and E2E test coverage',
+      'Architected new features with React hooks and Apollo Client, and optimized state management for large-scale data visualizations',
+      'Implemented comprehensive unit and E2E test coverage for the frontend',
       'Improved the CI/CD pipeline and established coding standards adopted across the frontend team',
     ],
   }, {
@@ -264,9 +267,9 @@ const workDetails: WorkDetailType[] = [
     timeRange: 'Jan 2014 – Dec 2015',
     title: 'Software Engineer',
     descriptionItems: [
-      'Full-stack developer for network graph analysis software: Ruby on Rails backend, Clojure/ClojureScript frontend, React.js UI',
-      'Implemented data visualization features with D3 and Gephi; built a PostgreSQL- and MongoDB-backed feature set for the analysis engine',
-      'Created the team\'s automated browser testing framework and established Git workflow and CI practices',
+      'Built network graph analysis software across the stack, with a Ruby on Rails backend, a Clojure/ClojureScript frontend, and a React.js UI',
+      'Implemented data visualization features with D3 and Gephi, and built a feature set for the analysis engine backed by PostgreSQL and MongoDB',
+      'Created the team\'s automated browser testing framework and established its Git workflow and CI practices',
     ],
   },
 ];
