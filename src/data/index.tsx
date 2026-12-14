@@ -196,7 +196,7 @@ const workDetails: WorkDetailType[] = [
     alt: 'Zendesk logo',
     companyUrl: 'https://www.zendesk.com',
     company: 'ZENDESK',
-    timeRange: '(August 2021 - present)',
+    timeRange: 'Aug 2021 – present',
     title: 'Senior Software Engineer',
     descriptionItems: [
       <>
@@ -224,7 +224,7 @@ const workDetails: WorkDetailType[] = [
     alt: 'Skyward logo',
     companyUrl: 'https://techcrunch.com/2017/02/16/verizon-buys-skyward-a-drone-operations-company/',
     company: 'SKYWARD',
-    timeRange: '(July 2018 - August 2021)',
+    timeRange: 'Jul 2018 – Aug 2021',
     title: 'Senior Front End Engineer',
     descriptionItems: [
       'Implemented OAuth single sign-on for the Skyward Cloud Platform',
@@ -237,7 +237,7 @@ const workDetails: WorkDetailType[] = [
     alt: 'Renew Financial logo',
     companyUrl: 'https://renewfinancial.com/',
     company: 'RENEW FINANCIAL',
-    timeRange: '(October 2017 - June 2018)',
+    timeRange: 'Oct 2017 – Jun 2018',
     title: 'Software Engineer II',
     descriptionItems: [
       'Migrated Renew Financial UI from AngularJS to React/Redux with TypeScript, delivering a responsive experience across mobile and desktop',
@@ -249,7 +249,7 @@ const workDetails: WorkDetailType[] = [
     alt: 'Jama Software logo',
     companyUrl: 'https://www.jamasoftware.com',
     company: 'JAMA SOFTWARE',
-    timeRange: '(February 2016 - October 2017)',
+    timeRange: 'Feb 2016 – Oct 2017',
     title: 'Software Engineer, Mid-Level',
     descriptionItems: [
       'Developed autoscaled microservices on AWS ECS with Java and Spring Boot, and built the automated CI/CD pipelines behind them',
@@ -261,7 +261,7 @@ const workDetails: WorkDetailType[] = [
     alt: 'Little Bird logo',
     companyUrl: 'https://techcrunch.com/2016/11/17/sprinklr-acquires-littlebird-a-tool-for-finding-experts-on-anything-via-twitter',
     company: 'LITTLE BIRD',
-    timeRange: '(January 2014 - December 2015)',
+    timeRange: 'Jan 2014 – Dec 2015',
     title: 'Software Engineer',
     descriptionItems: [
       'Full-stack developer for network graph analysis software: Ruby on Rails backend, Clojure/ClojureScript frontend, React.js UI',

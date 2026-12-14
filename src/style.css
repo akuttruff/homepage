@@ -221,6 +221,52 @@ img {
     color: #666;
 }
 
+/* A job's heading on one line: the company and the role on the left, the dates in grey on the right. */
+.job-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 1.5em;
+    margin-top: 1em;
+    font-size: 1.2em;
+    letter-spacing: 0.5px;
+}
+
+.job-role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6em;
+}
+
+.job-company {
+    color: #3d92c9;
+    text-decoration: none;
+    letter-spacing: 1.1px;
+}
+
+.job-title {
+    color: #444;
+    font-weight: 700;
+}
+
+.job-time {
+    color: #888;
+    white-space: nowrap;
+}
+
+/* Jobs sit closer together now that their headings are one line. */
+.job + .job {
+    margin-top: 1.5em;
+    padding-top: 0.5em;
+}
+
+/* The bullets sit close under their heading. */
+.job .description ul {
+    margin-top: 0.5em;
+}
+
 .description, .edu {
     font-size: 1.2em;
     color: #444;
