@@ -151,35 +151,27 @@ const projectDetails: ProjectDetailType[] = [
     title: 'Weft',
     url: 'https://github.com/akuttruff/weft',
     stack: 'Rust, MCP',
-    blurb: 'A terminal coding agent that runs local models in tandem through LM Studio. A planner writes the plan and reviews the diff, a fast worker runs the tool loop, and a small scout answers questions about the code.',
+    blurb: 'A coding agent for the terminal that plans, writes, and reviews each change using only local models.',
   }, {
     title: 'LM Chat',
     url: 'https://github.com/akuttruff/lm-chat',
     stack: 'TypeScript, React, MCP',
-    blurb: (
-      <>
-        A desktop and mobile web client for LM Studio that lets you chat with local models from your phone over
-        Tailscale. Everything stays on your own local network; the replies stream in as they&apos;re written, tool
-        calls from MCP servers appear inline as cards, and the model only remembers what you choose to save
-        using{' '}
-        <a href="https://github.com/akuttruff/lm-memory-mcp" target="_blank" rel="noopener noreferrer">lm-memory-mcp</a>.
-      </>
-    ),
+    blurb: 'A web client that allows the user to chat from their phone with local LLMs.',
   }, {
     title: 'minimal-mcp-deep-research',
     url: 'https://github.com/akuttruff/minimal-mcp-deep-research',
     stack: 'TypeScript, MCP',
-    blurb: 'An MCP server for web research. It searches several queries at once through the Brave Search API, reads the top pages within robots.txt, and hands them to the model as data, with protections against prompt injection and SSRF.',
+    blurb: 'An MCP server that lets a model research the web, with protections against prompt injection and SSRF.',
   }, {
     title: 'Whetstone',
     url: 'https://github.com/akuttruff/whetstone',
     stack: 'TypeScript, React',
-    blurb: 'Interview practice reviewed by a local model, with coding, practical, design, and knowledge tracks in TypeScript, Ruby, Java, and Rust. Tests run in a sandbox, and each problem comes with a hint ladder and generated variants.',
+    blurb: 'Interview practice in TypeScript, Ruby, Java, and Rust, with a local model that reviews each solution and writes hints on request.',
   }, {
     title: 'Cairn',
     url: 'https://github.com/akuttruff/cairn',
     stack: 'TypeScript, React, SQLite',
-    blurb: 'A food, macro, and training tracker with USDA FoodData Central lookups and a local-model coach that proposes changes to the training plan.',
+    blurb: 'A nutrition log and training planner with a local model as coach.',
   },
 ];
 
