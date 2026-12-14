@@ -24,10 +24,28 @@ jest.mock('../data', () => ({
   socialLinks: [{ url: 'https://github.com', icon: <span>GitHub</span> }],
 }));
 
+/** Stands in for window.matchMedia at a given window width, and tells listeners when the width changes. */
+let viewportWidth = 1024;
+const mediaListeners = new Set<() => void>();
+const setViewportWidth = (width: number) => {
+  viewportWidth = width;
+  mediaListeners.forEach((listener) => listener());
+};
+beforeAll(() => {
+  (window as unknown as { matchMedia: unknown }).matchMedia = (query: string) => ({
+    get matches() {
+      const min = Number(/min-width:\s*(\d+)px/.exec(query)?.[1] ?? 0);
+      return viewportWidth >= min;
+    },
+    addEventListener: (_: string, listener: () => void) => mediaListeners.add(listener),
+    removeEventListener: (_: string, listener: () => void) => mediaListeners.delete(listener),
+  });
+});
+
 describe('Sidebar', () => {
   describe('Desktop mode (width >= DESKTOP_MIN_WIDTH)', () => {
     beforeAll(() => {
-      Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 1024 });
+      setViewportWidth(1024);
     });
 
     it('renders the DesktopSidebar at desktop widths', () => {
@@ -47,7 +65,7 @@ describe('Sidebar', () => {
 
   describe('Mobile mode (width < DESKTOP_MIN_WIDTH)', () => {
     beforeAll(() => {
-      Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 500 });
+      setViewportWidth(500);
     });
 
     it('renders the Hamburger component at mobile widths', () => {
@@ -64,24 +82,29 @@ describe('Sidebar', () => {
   });
 
   describe('responsive behavior', () => {
-    it('responds to window resize events', () => {
-      // Set initial width to mobile
-      Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 500 });
+    it('switches to the sidebar when the window grows past the breakpoint', () => {
+      setViewportWidth(500);
 
-      const { rerender } = render(<Sidebar />);
+      render(<Sidebar />);
 
       // Should show hamburger initially
       expect(screen.getByRole('button')).toBeInTheDocument();
 
-      // Resize to desktop and trigger re-render
-      act(() => {
-        (window as unknown as { innerWidth: number }).innerWidth = 1024;
-        window.dispatchEvent(new Event('resize'));
-      });
+      act(() => setViewportWidth(1024));
 
       // Should show desktop sidebar now
       expect(document.querySelector('.sidebar')).toBeInTheDocument();
     });
+  });
+
+  it('shows the hamburger on a phone even when the zoomed-out page reports a desktop innerWidth', () => {
+    setViewportWidth(390);
+    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 980 });
+
+    render(<Sidebar />);
+
+    expect(screen.getByRole('button')).toBeInTheDocument();
+    expect(document.querySelector('.sidebar')).not.toBeInTheDocument();
   });
 });
 

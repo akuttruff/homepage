@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
+import useMediaQuery from '../../components/hooks/useMediaQuery';
 import SocialLinks from '../../components/sidebar/social-links';
 import Routes from '../../components/sidebar/routes';
 import { routes, socialLinks } from '../../data';
-import { DESKTOP_MIN_WIDTH } from '../../components/breakpoints';
+import { DESKTOP_MIN_WIDTH, DESKTOP_QUERY } from '../../components/breakpoints';
 
 export { DESKTOP_MIN_WIDTH };
 
@@ -82,22 +83,19 @@ const DesktopSidebar = () => (
   </div>
 );
 
-const Sidebar = () => {
-  const [width, setWidth] = useState<number>(window.innerWidth);
+/**
+ * The sidebar on wide screens and the hamburger menu on narrow ones. It asks the same media query as the
+ * stylesheet, because window.innerWidth grows when a phone's page is zoomed out and would draw the desktop
+ * menu under phone styles.
+ */
+const Sidebar = (): React.JSX.Element => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
 
-  React.useEffect(() => {
-    const handleWindowResize = () => setWidth(window.innerWidth);
-    window.addEventListener('resize', handleWindowResize);
-    return () => window.removeEventListener('resize', handleWindowResize);
-  }, []);
-
-  const isDesktop = width >= DESKTOP_MIN_WIDTH;
-  
   if (isDesktop) {
     return <DesktopSidebar />;
   }
-  
+
   return <Hamburger isOpen={isOpen} setIsOpen={setIsOpen} />;
 };
 
