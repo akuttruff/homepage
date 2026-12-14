@@ -117,7 +117,8 @@ img {
 .bio, .location {
     margin-top: 0;
     font-size: 2em;
-    color: #b0cadb;
+    /* Light enough to reach 4.6:1 on the sidebar's grey. */
+    color: #dae8f3;
 }
 
 .name {
@@ -260,6 +261,20 @@ img {
 .job + .job {
     margin-top: 1.5em;
     padding-top: 0.5em;
+}
+
+/* Links in a job's bullets read as text, with a light underline that turns blue on hover. */
+.job .description a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration-color: #bbb;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.job .description a:hover {
+    color: #3d92c9;
+    text-decoration-color: #3d92c9;
 }
 
 /* The bullets sit close under their heading. */
