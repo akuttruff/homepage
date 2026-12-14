@@ -21,8 +21,8 @@ const Music = () => {
             <li>
               <a href={email}>
                 {emailLabel}
-                {' '}
               </a>
+              {' '}
               for more information
             </li>
           </ul>
