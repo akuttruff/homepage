@@ -85,10 +85,11 @@ const educationDetails: EducationDetailType[] = [
 
 export const summary: { paragraphs: React.ReactNode[] } = {
   paragraphs: [
-    "I'm a senior software engineer working in platform engineering and LLM tooling. I've spent most of my career designing the data-intensive platforms other teams build on — access control, GraphQL schemas, data migrations, and shared component libraries. I've modernized legacy codebases across the stack in TypeScript, React, Ruby, Java, and Clojure.",
+    "I'm a senior software engineer working in platform engineering and LLM tooling. I've spent most of my career designing the data-intensive platforms that other teams build on — access control, GraphQL schemas, data migrations, and shared component libraries. I've modernized legacy codebases across the stack in TypeScript, React, Ruby, Java, and Clojure.",
     <>
-      Outside my work at <Link to="/work">Zendesk</Link>, I experiment with{' '}
-      <a href="https://en.wikipedia.org/wiki/Open_weights" target="_blank" rel="noopener noreferrer">open-weights models</a>. Lately I&apos;ve been building coding agents in Rust and TypeScript that coordinate multiple LLMs, and MCP servers that give them tools.
+      Outside my work at <Link to="/work">Zendesk</Link>, I like to experiment with{' '}
+      <a href="https://en.wikipedia.org/wiki/Open_weights" target="_blank" rel="noopener noreferrer">open-weights models</a>{' '}
+      and host <Link to="/software">software for my personal use</Link> via Tailscale on my Mac Studio server.
     </>,
   ],
 };
