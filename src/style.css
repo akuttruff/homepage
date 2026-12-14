@@ -253,6 +253,28 @@ img {
     white-space: nowrap;
 }
 
+/* The Work title with the resume link at the right end of its line, just above the rule. */
+.subhead-row {
+    position: relative;
+}
+
+.resume-download {
+    position: absolute;
+    right: 0;
+    bottom: 0.55em;
+    font-size: 1em;
+    color: #666;
+    letter-spacing: 0.5px;
+    text-decoration: underline;
+    text-decoration-color: #bbb;
+    text-underline-offset: 2px;
+}
+
+.resume-download:hover, .resume-download:focus {
+    color: #3d92c9;
+    text-decoration-color: #3d92c9;
+}
+
 /* The bullets sit close under their heading. */
 .job .description ul {
     margin-top: 0.5em;
