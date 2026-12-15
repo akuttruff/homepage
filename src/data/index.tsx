@@ -85,7 +85,7 @@ export const email = 'amie.kuttruff@gmail.com';
 
 export const summary: { paragraphs: React.ReactNode[] } = {
   paragraphs: [
-    "I'm a senior software engineer focused on platform engineering. Most of my career has gone into foundational work, from access control and API schemas to large-scale data migrations and shared UI libraries. Across the stack, I've modernized legacy codebases in TypeScript, React, Ruby, Java, and Clojure.",
+    "I'm a senior software engineer focused on platform engineering. I build the foundations that applications depend on, from access control and API schemas to large-scale data migrations and shared UI libraries. Across the stack, I've modernized legacy codebases in TypeScript, React, Ruby, Java, and Clojure.",
     <>
       Outside my work at <Link to="/work">Zendesk</Link>, I like to experiment with{' '}
       <a href="https://en.wikipedia.org/wiki/Open_weights" target="_blank" rel="noopener noreferrer">open-weights models</a>{' '}
@@ -170,7 +170,7 @@ const projectDetails: ProjectDetailType[] = [
     title: 'minimal-mcp-deep-research',
     url: 'https://github.com/akuttruff/minimal-mcp-deep-research',
     stack: 'TypeScript, MCP',
-    blurb: 'An MCP server that lets a model research the web, with protections against prompt injection and SSRF.',
+    blurb: 'An MCP server that researches the web, guarding against prompt injection and SSRF.',
   }, {
     title: 'LM Chat',
     url: 'https://github.com/akuttruff/lm-chat',
@@ -180,17 +180,17 @@ const projectDetails: ProjectDetailType[] = [
     title: 'Weft',
     url: 'https://github.com/akuttruff/weft',
     stack: 'Rust, MCP',
-    blurb: 'A coding agent for the terminal that plans, writes, and reviews each change using only local models.',
+    blurb: 'A coding agent for the terminal that plans, writes, and reviews each change on local hardware.',
   }, {
     title: 'Whetstone',
     url: 'https://github.com/akuttruff/whetstone',
     stack: 'TypeScript, React',
-    blurb: 'Interview practice in TypeScript, Ruby, Java, and Rust, with a local model that reviews each solution and writes hints on request.',
+    blurb: 'Interview practice in TypeScript, Ruby, Java, and Rust, with code reviews and on-demand hints from an open-weights model.',
   }, {
     title: 'Cairn',
     url: 'https://github.com/akuttruff/cairn',
     stack: 'TypeScript, React, SQLite',
-    blurb: 'A nutrition log and training planner with a local model as coach.',
+    blurb: 'A nutrition log and training planner with a coach that suggests changes to the plan.',
   },
 ];
 
