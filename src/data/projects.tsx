@@ -22,6 +22,9 @@ import {
   weftPlan,
   weftResult,
   weftIcon,
+  researchTools,
+  researchReply,
+  researchIcon,
 } from '../img';
 
 export interface ProjectImageType {
@@ -83,8 +86,36 @@ const barometerPhones: ProjectImageType[] = [
 const weftPlanShot: ProjectImageType = { src: weftPlan, alt: 'Weft\'s plan for a task, waiting for approval: what was asked for, what will change, a choice to confirm, and the Done when list', width: 520, height: 673 };
 const weftResultShot: ProjectImageType = { src: weftResult, alt: 'Weft\'s result card: plan complete, each Done when line with the test that covers it, checks passed, review approved', width: 520, height: 673 };
 
+const researchPhones: ProjectImageType[] = [
+  phone(researchTools, 'minimal-mcp-deep-research in LM Chat: one research call sends three queries about heat pumps in cold climates at once, and the pages come back marked as data, not instructions'),
+  phone(researchReply, 'The model\'s answer from that research, citing a 2024 national-lab study in Joule and an ACEEE report on heat pump savings'),
+];
+
 const projectDetails: ProjectDetailType[] = [
   {
+    title: 'minimal-mcp-deep-research',
+    repoUrl: 'https://github.com/akuttruff/minimal-mcp-deep-research',
+    repoLabel: 'github.com/akuttruff/minimal-mcp-deep-research',
+    icon: researchIcon,
+    stack: 'TypeScript, MCP SDK, Brave Search API',
+    onDesktop: researchPhones,
+    onPhone: researchPhones.slice(0, 1),
+    summaryId: 'deep-research-summary',
+    summary: (
+      <>
+        minimal-mcp-deep-research is an MCP server that gives local models real web research. Its research tool takes
+        several search queries and runs them all at once through the Brave Search API, then reads the best pages
+        in parallel. It skips bot walls and empty pages, and cuts long ones down
+        to the passages that match. Everything it returns is wrapped as data, so instructions hidden in a page
+        can&apos;t steer the model. It refuses private network addresses and reads only what a site&apos;s
+        robots.txt allows. I secured it against
+        {' '}
+        <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener noreferrer">OWASP&apos;s Top 10 for LLM applications</a>
+        {' '}
+        and kept it to a single runtime dependency. Every LM Chat conversation can use it.
+      </>
+    ),
+  }, {
     title: 'LM Chat',
     repoUrl: 'https://github.com/akuttruff/lm-chat',
     repoLabel: 'github.com/akuttruff/lm-chat',

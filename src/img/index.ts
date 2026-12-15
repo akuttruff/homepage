@@ -28,6 +28,9 @@ import barometerIcon from './projects/barometer-icon.webp';
 import weftPlan from './projects/weft-plan.webp';
 import weftResult from './projects/weft-result.webp';
 import weftIcon from './projects/weft-icon.webp';
+import researchTools from './projects/research-tools.webp';
+import researchReply from './projects/research-reply.webp';
+import researchIcon from './projects/research-icon.webp';
 
 export {
   homePhoto,
@@ -60,4 +63,7 @@ export {
   weftPlan,
   weftResult,
   weftIcon,
+  researchTools,
+  researchReply,
+  researchIcon,
 };
