@@ -175,7 +175,7 @@ const projectDetails: ProjectDetailType[] = [
     summaryId: 'whetstone-summary',
     summary: (
       <>
-        Whetstone is an interview practice tool that adapts as you improve, with a local model as reviewer and
+        Whetstone is an algorithm practice tool that adapts as you improve, with a local model as reviewer and
         tutor. Solutions are written in a
         {' '}
         <a href="https://codemirror.net" target="_blank" rel="noopener noreferrer">CodeMirror</a>

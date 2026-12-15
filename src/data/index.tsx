@@ -185,7 +185,7 @@ const projectDetails: ProjectDetailType[] = [
     title: 'Whetstone',
     url: 'https://github.com/akuttruff/whetstone',
     stack: 'TypeScript, React',
-    blurb: 'Interview practice with code reviews and on-demand hints from an open-weights model.',
+    blurb: 'Algorithm practice with code reviews and on-demand hints from an open-weights model.',
   }, {
     title: 'Cairn',
     url: 'https://github.com/akuttruff/cairn',
