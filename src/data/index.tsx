@@ -167,20 +167,20 @@ export interface ProjectDetailType {
 
 const projectDetails: ProjectDetailType[] = [
   {
-    title: 'Weft',
-    url: 'https://github.com/akuttruff/weft',
-    stack: 'Rust, MCP',
-    blurb: 'A coding agent for the terminal that plans, writes, and reviews each change using only local models.',
+    title: 'minimal-mcp-deep-research',
+    url: 'https://github.com/akuttruff/minimal-mcp-deep-research',
+    stack: 'TypeScript, MCP',
+    blurb: 'An MCP server that lets a model research the web, with protections against prompt injection and SSRF.',
   }, {
     title: 'LM Chat',
     url: 'https://github.com/akuttruff/lm-chat',
     stack: 'TypeScript, React, MCP',
     blurb: 'A web client for chatting with local LLMs from a phone.',
   }, {
-    title: 'minimal-mcp-deep-research',
-    url: 'https://github.com/akuttruff/minimal-mcp-deep-research',
-    stack: 'TypeScript, MCP',
-    blurb: 'An MCP server that lets a model research the web, with protections against prompt injection and SSRF.',
+    title: 'Weft',
+    url: 'https://github.com/akuttruff/weft',
+    stack: 'Rust, MCP',
+    blurb: 'A coding agent for the terminal that plans, writes, and reviews each change using only local models.',
   }, {
     title: 'Whetstone',
     url: 'https://github.com/akuttruff/whetstone',
