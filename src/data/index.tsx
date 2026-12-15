@@ -85,7 +85,7 @@ export const email = 'amie.kuttruff@gmail.com';
 
 export const summary: { paragraphs: React.ReactNode[] } = {
   paragraphs: [
-    "I'm a senior software engineer focused on platform engineering. I build the foundations that applications depend on, from access control and API schemas to large-scale data migrations and shared UI libraries. Across the stack, I've modernized legacy codebases in TypeScript, React, Ruby, Java, and Clojure.",
+    "I'm a senior software engineer focused on platform engineering. I build the secure foundations that applications depend on, from access control and API schemas to large-scale data migrations and shared UI libraries. Across the stack, I've modernized and hardened legacy codebases in TypeScript, React, Ruby, Java, and Clojure.",
     <>
       Outside my work at <Link to="/work">Zendesk</Link>, I like to experiment with{' '}
       <a href="https://en.wikipedia.org/wiki/Open_weights" target="_blank" rel="noopener noreferrer">open-weights models</a>{' '}
@@ -185,7 +185,7 @@ const projectDetails: ProjectDetailType[] = [
     title: 'Whetstone',
     url: 'https://github.com/akuttruff/whetstone',
     stack: 'TypeScript, React',
-    blurb: 'Interview practice in TypeScript, Ruby, Java, and Rust, with code reviews and on-demand hints from an open-weights model.',
+    blurb: 'Interview practice with code reviews and on-demand hints from an open-weights model.',
   }, {
     title: 'Cairn',
     url: 'https://github.com/akuttruff/cairn',
