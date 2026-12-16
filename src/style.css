@@ -500,6 +500,12 @@ img {
     padding: 0;
 }
 
+/* On Software, the stack takes its own line under the repo, so a long one never wraps mid-list beside it. */
+.project-head .project-meta .project-stack {
+    display: block;
+    padding-top: 0.25em;
+}
+
 /* A talk's poster or video, the full width of its box, with rounded corners. */
 .talk-media img,
 .talk-media video {

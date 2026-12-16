@@ -39,7 +39,6 @@ const ProjectDetail = ({ detail, first = false }: ProjectDetailProps) => {
           </div>
           <div className="project-meta">
             <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="project-repo">{repoLabel}</a>
-            <span aria-hidden="true">{' · '}</span>
             <span className="project-stack">{stack}</span>
           </div>
         </div>
