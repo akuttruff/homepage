@@ -2,6 +2,7 @@ import React from 'react';
 import type { ProjectDetailType } from '../../data/projects';
 import useMediaQuery from '../hooks/useMediaQuery';
 import { DESKTOP_QUERY } from '../breakpoints';
+import { placeholderStyle, useArrived } from '../photo';
 
 interface ProjectDetailProps {
   detail: ProjectDetailType;
@@ -24,6 +25,9 @@ const ProjectDetail = ({ detail, first = false }: ProjectDetailProps) => {
   } = detail;
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const images = isDesktop ? onDesktop : onPhone;
+  // Screenshots side by side appear together, each a blurred copy until then, like the Knitting rows.
+  const [arrived, loadProps] = useArrived();
+  const shown = images.every(({ src }) => arrived(src));
 
   return (
     <div className="col project">
@@ -45,14 +49,17 @@ const ProjectDetail = ({ detail, first = false }: ProjectDetailProps) => {
         {images.map(({
           src, alt, width, height,
         }) => (
-          <a key={src} href={repoUrl} target="_blank" rel="noopener noreferrer" className="project-screenshot">
+          <a key={src} href={repoUrl} target="_blank" rel="noopener noreferrer" className="project-screenshot" style={placeholderStyle(src)}>
             <img
+              className={shown ? 'photo-fade is-shown' : 'photo-fade'}
               src={src}
               alt={alt}
               width={width}
               height={height}
               loading={first ? 'eager' : 'lazy'}
               decoding="async"
+              {...(first ? { fetchpriority: 'high' } : {})}
+              {...loadProps(src)}
             />
           </a>
         ))}

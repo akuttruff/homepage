@@ -400,6 +400,8 @@ img {
 .project-screenshot {
     display: block;
     min-width: 0;
+    /* Rounded like the screenshot, so the blurred copy behind it shows no corners. */
+    border-radius: var(--photo-radius);
 }
 
 .project-screenshot img {
@@ -699,6 +701,23 @@ img {
 
 }
 
+/* Until a photo arrives, its frame shows a blurred copy of it (set inline, from src/img/placeholders.ts); then the
+   photo fades in over the copy. A Knitting row, or a project's screenshots, fade in together once all have arrived. */
+.photo-fade {
+    opacity: 0;
+    transition: opacity 0.35s ease-out;
+}
+
+.photo-fade.is-shown {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-fade {
+        transition: none;
+    }
+}
+
 /* The photo atop the Home page, wide so both faces and the water show; the summary follows it. */
 .home-photo {
     display: block;
@@ -709,6 +728,16 @@ img {
     margin-top: 2em;
     padding: 0;
     border-radius: var(--photo-radius);
+}
+
+/* The Home and Music photos fill their frames, which carry the blurred copy behind them. */
+.home-photo img,
+.music-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border-radius: inherit;
 }
 
 /* Under the photo, the summary needs no room of its own above it: its first paragraph's margin is the gap. */
@@ -940,6 +969,10 @@ img {
     .home-intro .home-photo {
         margin-top: 0;
         aspect-ratio: 3 / 2;
+    }
+
+    .home-intro .home-photo img {
+        height: 100%;
         object-fit: cover;
     }
 

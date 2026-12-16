@@ -35,6 +35,60 @@ const resumeInDev = () => ({
   },
 });
 
+/**
+ * The photos each page opens with. The page is drawn by the app's script, so without a hint the browser learns of
+ * these only after that script has downloaded and run; with one, they download alongside it. A `media` query limits
+ * an image to the screens that show it (the Software page shows one screenshot on a phone and two on a desktop).
+ * Keep these in step with the top of each page: a stale entry costs a wasted download, not a broken page.
+ */
+// The same breakpoint as src/components/breakpoints.ts.
+const DESKTOP = '(min-width: 913px)';
+const home = [['src/img/amie-and-dog.webp']];
+const software = [
+  ['src/img/projects/research-tools.webp'],
+  ['src/img/projects/research-reply.webp', DESKTOP],
+];
+const PAGE_PHOTOS = {
+  '/': home,
+  '/home': home,
+  '/about': home,
+  '/music': [['src/img/violin.webp']],
+  '/knitting': [
+    ['src/img/knitting/small/darkwater-1.webp'],
+    ['src/img/knitting/small/darkwater-2.webp'],
+    ['src/img/knitting/small/darkwater-4.webp'],
+  ],
+  '/software': software,
+  '/projects': software,
+};
+
+/**
+ * In the build, a short script at the top of index.html that asks for the opening photos of whichever page is being
+ * loaded, by their final, hashed file names. Every path serves the same index.html, so the script picks by path.
+ */
+const preloadPagePhotos = () => ({
+  name: 'preload-page-photos',
+  apply: 'build',
+  transformIndexHtml(html, { bundle }) {
+    const built = {};
+    for (const file of Object.values(bundle ?? {})) {
+      for (const original of file.originalFileNames ?? []) {
+        built[original] = `/${file.fileName}`;
+      }
+    }
+    const pages = Object.fromEntries(Object.entries(PAGE_PHOTOS).map(([path, photos]) => [path, photos.map(([source, media]) => {
+      if (!built[source]) {
+        throw new Error(`preload-page-photos: ${source} is not in the build`);
+      }
+      return media ? [built[source], media] : [built[source]];
+    })]));
+    const script = `(function(){var p=${JSON.stringify(pages)}[location.pathname.replace(/\\/+$/,'')||'/'];`
+      + '(p||[]).forEach(function(x){var l=document.createElement(\'link\');l.rel=\'preload\';l.as=\'image\';l.href=x[0];'
+      + 'if(x[1])l.media=x[1];l.setAttribute(\'fetchpriority\',\'high\');document.head.appendChild(l);});})();';
+    return [{ tag: 'script', children: script, injectTo: 'head' }];
+  },
+});
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -42,7 +96,7 @@ export default defineConfig({
     },
     extensions: ['.ts', '.tsx', '.js', '.jsx'],
   },
-  plugins: [react(), resumeInDev()],
+  plugins: [react(), resumeInDev(), preloadPagePhotos()],
   build: {
     outDir: 'build',
     assetsDir: 'static',

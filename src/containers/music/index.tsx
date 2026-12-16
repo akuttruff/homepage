@@ -1,5 +1,6 @@
 import Sidebar from '../sidebar';
 import { musicDetails } from '../../data';
+import { placeholderStyle, useArrived } from '../../components/photo';
 
 const Music = (): React.JSX.Element => {
   const {
@@ -8,6 +9,7 @@ const Music = (): React.JSX.Element => {
     img,
     performances,
   } = musicDetails;
+  const [arrived, loadProps] = useArrived();
 
   return (
     <div>
@@ -17,13 +19,17 @@ const Music = (): React.JSX.Element => {
           <h1 className="resume-subhead">{title}</h1>
           {/* Like Home: the photo with the description beside it on a desktop, then each performance laid out like a job. */}
           <div className="music-intro">
-            <img
-              src={img}
-              alt="Outdoor string trio concert at Breitenbush Hot Springs, Oregon"
-              className="music-photo"
-              width={876}
-              height={330}
-            />
+            <div className="music-photo" style={placeholderStyle(img)}>
+              <img
+                src={img}
+                alt="Outdoor string trio concert at Breitenbush Hot Springs, Oregon"
+                className={arrived(img) ? 'photo-fade is-shown' : 'photo-fade'}
+                width={876}
+                height={330}
+                {...{ fetchpriority: 'high' }}
+                {...loadProps(img)}
+              />
+            </div>
             <div className="description music-text">
               <p>{description}</p>
             </div>
