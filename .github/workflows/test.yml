@@ -16,4 +16,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # The build ends by printing the resume PDF with headless Firefox. The script looks for the macOS app by default;
+      # GitHub's Ubuntu runners have Firefox on the PATH instead.
       - run: npm run build
+        env:
+          FIREFOX: firefox
