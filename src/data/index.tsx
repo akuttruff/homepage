@@ -88,8 +88,7 @@ export const summary: { paragraphs: React.ReactNode[] } = {
     "I'm a senior software engineer focused on platform engineering. I build the secure foundations that applications depend on, from access control and API schemas to large-scale data migrations and shared UI libraries. Across the stack, I've modernized legacy codebases in TypeScript, React, Ruby, Java, and Clojure.",
     <>
       Outside my work at <Link to="/work">Zendesk</Link>, I like to experiment with{' '}
-      <a href="https://en.wikipedia.org/wiki/Open_weights" target="_blank" rel="noopener noreferrer">open-weights models</a>{' '}
-      and host <Link to="/software">software for my personal use</Link> via Tailscale on my Mac Studio server.
+      open-weights models and host <Link to="/software">software for my personal use</Link> via Tailscale on my Mac Studio server.
       I also <Link to="/knitting">knit</Link>, and <Link to="/music">play the violin</Link>.
     </>,
     <>
