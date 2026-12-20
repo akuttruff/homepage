@@ -20,7 +20,15 @@ const Projects = () => (
           in
           {' '}
           <a href="https://lmstudio.ai" target="_blank" rel="noopener noreferrer">LM Studio</a>
-          .
+          . I currently use the
+          {' '}
+          <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">Qwen4‑35B‑A3B</a>
+          {' '}
+          mixture-of-experts model for chat, research, and writing code, and the denser
+          {' '}
+          <a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank" rel="noopener noreferrer">Qwen3.8‑27B</a>
+          {' '}
+          model to plan each coding task and review the changes.
         </p>
         <ProjectList projectDetails={projectDetails} />
       </div>

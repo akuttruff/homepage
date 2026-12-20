@@ -150,16 +150,13 @@ const projectDetails: ProjectDetailType[] = [
         Weft is a coding agent for the terminal that runs local models in tandem.
         {' '}
         <a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank" rel="noopener noreferrer">Qwen3.8‑27B</a>
+        , a dense model, plans each task and reviews the diff.
         {' '}
-        plans each task and reviews the diff.
-        {' '}
-        <a href="https://huggingface.co/Qwen/Qwen3.5-122B-A10B" target="_blank" rel="noopener noreferrer">Qwen3.5‑122B‑A10B</a>
-        , a mixture-of-experts model, does the work with file, search, and shell tools.
-        {' '}
-        <a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener noreferrer">Qwen3.5‑9B</a>
-        {' '}
-        acts as a scout that the planner and worker models can ask where things live in the code. All three are
-        served by LM Studio on my Mac. Weft leverages tools from MCP servers, and every session is written to disk and can be
+        <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">Qwen4‑35B‑A3B</a>
+        , a mixture-of-experts model with only 3B parameters active, does the work with file, search, and shell
+        tools, with its thinking turned off. It&apos;s quick enough to double as the scout that the planner and
+        worker ask where things live in the code, so LM Studio serves just two models on my Mac, and the worker
+        has a 128K-token context. Weft leverages tools from MCP servers, and every session is written to disk and can be
         resumed. When a conversation nears the context window, the earlier tasks are compacted into
         a summary.
       </>
