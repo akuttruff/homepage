@@ -13,8 +13,12 @@ import About from '../containers/about';
 import Knitting from '../containers/knitting';
 import ScrollToTop from './scroll-to-top';
 
+/**
+ * The router renders a new page as soon as a link is followed, not in a React transition. A transition would let the
+ * phone menu's close paint first, showing the last page for a moment before the new one.
+ */
 const App = (): React.JSX.Element => (
-  <Router>
+  <Router useTransitions={false}>
     <ScrollToTop />
     <Routes>
       <Route path="/" element={<Navigate to="/home" replace />} />

@@ -13,7 +13,10 @@ interface MockSocialLink {
 }
 
 jest.mock('../components/sidebar/routes', () => ({ routes }: { routes: MockRoute[] }) => (
-  <div data-testid="mock-routes">Routes</div>
+  <div data-testid="mock-routes">
+    <a href="/work">Work</a>
+    <a href="/home" aria-current="page">Home</a>
+  </div>
 ));
 jest.mock('../components/sidebar/social-links', () => ({ socialLinks }: { socialLinks: MockSocialLink[] }) => (
   <div data-testid="mock-social-links">SocialLinks</div>
@@ -124,5 +127,21 @@ describe('Sidebar (Hamburger mode)', () => {
   it('applies the hamburger class to the container', () => {
     render(<Sidebar />);
     expect(document.querySelector('.hamburger')).toBeInTheDocument();
+  });
+
+  it('stays open when a link to another page is tapped, so the new page replaces it with no gap', () => {
+    render(<Sidebar />);
+    fireEvent.click(screen.getByRole('button'));
+
+    fireEvent.click(screen.getByText('Work'));
+    expect(screen.getByTestId('mock-routes')).toBeInTheDocument();
+  });
+
+  it('closes when the link to the current page is tapped', () => {
+    render(<Sidebar />);
+    fireEvent.click(screen.getByRole('button'));
+
+    fireEvent.click(screen.getByText('Home'));
+    expect(screen.queryByTestId('mock-routes')).not.toBeInTheDocument();
   });
 });

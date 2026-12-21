@@ -43,6 +43,12 @@ const Hamburger = ({ isOpen, setIsOpen }: HamburgerProps) => {
 
   const toggleMenuState = (e: React.MouseEvent | React.KeyboardEvent) => {
     e.stopPropagation();
+    // A tap on a link to another page leaves the menu open: each page draws its own header, so the new page arrives
+    // with a closed menu. Closing it here would paint the last page without the menu before the new page appears.
+    const link = (e.target as Element).closest('a');
+    if (link && menuRef.current?.contains(link) && link.getAttribute('aria-current') !== 'page') {
+      return;
+    }
     setIsOpen(!isOpen);
   };
 

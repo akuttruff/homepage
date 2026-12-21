@@ -1,6 +1,6 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import Route from '../components/sidebar/route';
 
 describe('Route', () => {
@@ -42,5 +42,61 @@ describe('Route', () => {
 
     const listItemElement = screen.getByRole('listitem');
     expect(listItemElement).toHaveClass('route');
+  });
+
+  describe('cross-fade between pages', () => {
+    const Where = () => <span data-testid="where">{useLocation().pathname}</span>;
+    let startViewTransition: jest.Mock;
+
+    const renderAt = (path: string, link: string) => render(
+      <MemoryRouter initialEntries={[path]}>
+        <Route route={{ link, title: 'Go' }} />
+        <Where />
+      </MemoryRouter>
+    );
+
+    beforeEach(() => {
+      startViewTransition = jest.fn((update: () => void) => update());
+      (document as unknown as { startViewTransition: unknown }).startViewTransition = startViewTransition;
+      (window as unknown as { matchMedia: unknown }).matchMedia = () => ({ matches: false });
+    });
+
+    afterEach(() => {
+      delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;
+    });
+
+    it('fades to another page, rendering it inside the transition', () => {
+      renderAt('/home', '/work');
+      fireEvent.click(screen.getByRole('link', { name: 'Go' }));
+      expect(startViewTransition).toHaveBeenCalledTimes(1);
+      expect(screen.getByTestId('where')).toHaveTextContent('/work');
+    });
+
+    it('does not fade when the link is to the current page', () => {
+      renderAt('/work', '/work');
+      fireEvent.click(screen.getByRole('link', { name: 'Go' }));
+      expect(startViewTransition).not.toHaveBeenCalled();
+    });
+
+    it('leaves a modified click (a new tab, say) to the browser', () => {
+      renderAt('/home', '/work');
+      fireEvent.click(screen.getByRole('link', { name: 'Go' }), { metaKey: true });
+      expect(startViewTransition).not.toHaveBeenCalled();
+    });
+
+    it('does not fade for someone who prefers less motion', () => {
+      (window as unknown as { matchMedia: unknown }).matchMedia = () => ({ matches: true });
+      renderAt('/home', '/work');
+      fireEvent.click(screen.getByRole('link', { name: 'Go' }));
+      expect(startViewTransition).not.toHaveBeenCalled();
+      expect(screen.getByTestId('where')).toHaveTextContent('/work');
+    });
+
+    it('navigates as usual where the browser cannot fade', () => {
+      delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;
+      renderAt('/home', '/work');
+      fireEvent.click(screen.getByRole('link', { name: 'Go' }));
+      expect(screen.getByTestId('where')).toHaveTextContent('/work');
+    });
   });
 });
