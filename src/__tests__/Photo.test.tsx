@@ -29,12 +29,21 @@ describe('useArrived', () => {
   });
 
   it('counts an image that fails to load as arrived, so the rest of its row still shows', () => {
-    render(<Row srcs={['a.webp', 'missing.webp']} />);
+    render(<Row srcs={['d.webp', 'missing.webp']} />);
     const [first, missing] = screen.getAllByRole('img');
 
     fireEvent.load(first);
     fireEvent.error(missing);
     expect(first).toHaveClass('is-shown');
+  });
+
+  it('shows an image that arrived on an earlier visit from the start, so it does not fade in again', () => {
+    const { unmount } = render(<Row srcs={['e.webp']} />);
+    fireEvent.load(screen.getByRole('img'));
+    unmount();
+
+    render(<Row srcs={['e.webp']} />);
+    expect(screen.getByRole('img')).toHaveClass('is-shown');
   });
 });
 

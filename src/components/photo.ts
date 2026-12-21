@@ -42,15 +42,23 @@ export interface LoadProps {
 }
 
 /**
+ * Every image that has arrived since the site opened. A page mounts afresh each time you go to it, so without this
+ * its photos would start blurred and fade in again on every visit, even with the files in the browser's cache.
+ */
+const arrivedBefore = new Set<string>();
+
+/**
  * Whether each of a group of images has arrived, by key, so a group (a Knitting row) can appear all at once.
  * An image already in the browser's cache may finish before React listens for it; the ref catches that case.
+ * One that arrived on an earlier visit to the page shows from the start, with no fade.
  */
 export const useArrived = (): [(key: string) => boolean, (key: string) => LoadProps] => {
   const [arrived, setArrived] = useState<Record<string, true>>({});
   const mark = useCallback((key: string) => {
+    arrivedBefore.add(key);
     setArrived((current) => (current[key] ? current : { ...current, [key]: true }));
   }, []);
-  const has = (key: string) => Boolean(arrived[key]);
+  const has = (key: string) => Boolean(arrived[key]) || arrivedBefore.has(key);
   const props = (key: string): LoadProps => ({
     ref: (img) => {
       if (img?.complete && img.naturalWidth > 0) {
