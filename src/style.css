@@ -724,20 +724,6 @@ img {
     }
 }
 
-/* Following a page link cross-fades from the last page to the new one (see src/components/sidebar/route.tsx),
-   briefly, so the open phone menu gives way to the new page rather than to a glimpse of the last one. */
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation-duration: 0.2s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-        animation: none;
-    }
-}
-
 /* The photo atop the Home page, wide so both faces and the water show; the summary follows it. */
 .home-photo {
     display: block;

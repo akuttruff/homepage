@@ -14,8 +14,8 @@ import Knitting from '../containers/knitting';
 import ScrollToTop from './scroll-to-top';
 
 /**
- * The router renders a new page as soon as a link is followed, not in a React transition. A transition would let the
- * phone menu's close paint first, showing the last page for a moment before the new one.
+ * The router renders a new page as soon as a link is followed, not in a React transition, so nothing else on the
+ * page (the phone menu, say) can paint ahead of it and show the last page for a moment.
  */
 const App = (): React.JSX.Element => (
   <Router useTransitions={false}>
