@@ -169,17 +169,17 @@ const projectDetails: ProjectDetailType[] = [
     title: 'minimal-mcp-deep-research',
     url: 'https://github.com/akuttruff/minimal-mcp-deep-research',
     stack: 'TypeScript, MCP',
-    blurb: 'An MCP server that researches the web, guarding against prompt injection and SSRF.',
+    blurb: 'A security-first MCP server for web research, with guards against prompt injection and SSRF.',
   }, {
     title: 'LM Chat',
     url: 'https://github.com/akuttruff/lm-chat',
     stack: 'TypeScript, React, MCP',
-    blurb: 'A web client for chatting with local LLMs from a phone.',
+    blurb: 'A self-hosted alternative to cloud chatbots for phones, powered by LLMs on a home computer.',
   }, {
     title: 'Weft',
     url: 'https://github.com/akuttruff/weft',
     stack: 'Rust, MCP',
-    blurb: 'A coding agent for the terminal that plans, writes, and reviews each change on local hardware.',
+    blurb: 'A coding agent for the terminal that routes each task to the local model best suited for it.',
   }, {
     title: 'Whetstone',
     url: 'https://github.com/akuttruff/whetstone',
@@ -189,7 +189,7 @@ const projectDetails: ProjectDetailType[] = [
     title: 'Cairn',
     url: 'https://github.com/akuttruff/cairn',
     stack: 'TypeScript, React, SQLite',
-    blurb: 'A nutrition log and training planner with a coach that suggests changes to the plan.',
+    blurb: 'A nutrition log and training planner that adapts to your progress with a built-in coach.',
   },
 ];
 
