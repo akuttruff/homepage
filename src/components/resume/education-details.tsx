@@ -6,7 +6,7 @@ interface EducationDetailsProps {
 
 const EducationDetails = ({ educationDetails }: EducationDetailsProps): React.JSX.Element => (
   <div>
-    <h1 className="resume-subhead">Education</h1>
+    <h2 className="resume-subhead">Education</h2>
     <div className="edu">
       <ul>
         {educationDetails.map((detail, index) => <EducationDetail detail={detail} key={index} />)}

@@ -1,14 +1,11 @@
 import SkywardBlog from '../../components/writing/skyward-blog';
-import Sidebar from '../sidebar/index';
+import Page from '../../components/page';
 import skywardBlog from '../../data/skyward-blog.tsx';
 
 const Writing = () => (
-  <div>
-    <Sidebar />
-    <div className="content">
-      <SkywardBlog skywardBlog={skywardBlog} />
-    </div>
-  </div>
+  <Page title="Writing">
+    <SkywardBlog skywardBlog={skywardBlog} />
+  </Page>
 );
 
 export default Writing;

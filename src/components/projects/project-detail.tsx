@@ -33,10 +33,10 @@ const ProjectDetail = ({ detail, first = false }: ProjectDetailProps) => {
     <div className="col project">
       <div className="project-text">
         <div className="project-head">
-          <div className="project-title">
+          <h2 className="project-title">
             <img src={icon} alt="" className="project-icon" width={180} height={180} />
             <a href={repoUrl} target="_blank" rel="noopener noreferrer">{title}</a>
-          </div>
+          </h2>
           <div className="project-meta">
             <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="project-repo">{repoLabel}</a>
             <span className="project-stack">{stack}</span>

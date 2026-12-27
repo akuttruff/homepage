@@ -7,9 +7,11 @@ export interface RoutesType {
 }
 
 const Routes = ({ routes }: RoutesType) => (
-  <div className="routes">
-    {routes.map((route, index) => <Route route={route} key={index} />)}
-  </div>
+  <nav aria-label="Pages">
+    <ul className="routes">
+      {routes.map((route, index) => <Route route={route} key={index} />)}
+    </ul>
+  </nav>
 );
 
 export default Routes;

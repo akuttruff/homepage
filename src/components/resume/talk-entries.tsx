@@ -10,7 +10,7 @@ interface TalkEntriesProps {
  */
 const TalkEntries = ({ talkDetails }: TalkEntriesProps): React.JSX.Element => (
   <div className="talk-entries">
-    <h1 className="resume-subhead">Talks</h1>
+    <h2 className="resume-subhead">Talks</h2>
     {talkDetails.map(({
       title, talkSrc, location, summaryId, summary, talkComponent,
     }) => {
@@ -24,7 +24,9 @@ const TalkEntries = ({ talkDetails }: TalkEntriesProps): React.JSX.Element => (
             </div>
           </div>
           <div className="description talk-body">
-            <a className="talk-title" href={talkSrc} target="_blank" rel="noopener noreferrer">{title}</a>
+            <h3 className="talk-heading">
+              <a className="talk-title" href={talkSrc} target="_blank" rel="noopener noreferrer">{title}</a>
+            </h3>
             <p id={summaryId}>{summary}</p>
             <div className="talk-media">{talkComponent}</div>
           </div>

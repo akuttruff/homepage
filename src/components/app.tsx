@@ -11,6 +11,7 @@ import Writing from '../containers/writing';
 import Projects from '../containers/projects';
 import About from '../containers/about';
 import Knitting from '../containers/knitting';
+import NotFound from '../containers/not-found';
 import ScrollToTop from './scroll-to-top';
 
 /**
@@ -32,6 +33,7 @@ const App = (): React.JSX.Element => (
       <Route path="/music" element={<Music />} />
       <Route path="/knitting" element={<Knitting />} />
       <Route path="/writing" element={<Writing />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   </Router>
 );

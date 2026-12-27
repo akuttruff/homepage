@@ -23,12 +23,13 @@ const WorkDetailHeader = ({ detail }: WorkDetailHeaderProps): React.JSX.Element 
   } = detail;
   return (
     <div className="job-header">
-      <div className="job-role">
+      <h2 className="job-role">
         {company && (
           <a className="job-company" href={companyUrl} target="_blank" rel="noopener noreferrer">{company}</a>
         )}
+        {' '}
         <span className="job-title">{title}</span>
-      </div>
+      </h2>
       <div className="job-time">{timeRange}</div>
     </div>
   );

@@ -9,14 +9,14 @@ import { DESKTOP_MIN_WIDTH, DESKTOP_QUERY } from '../../components/breakpoints';
 export { DESKTOP_MIN_WIDTH };
 
 const CloseIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" className="bi bi-x-lg" viewBox="0 0 16 16">
+  <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" className="bi bi-x-lg" viewBox="0 0 16 16" aria-hidden="true">
     <path fillRule="evenodd" d="M13.854 2.146a.5.5 0 0 1 0 .708l-11 11a.5.5 0 0 1-.708-.708l11-11a.5.5 0 0 1 .708 0Z" />
     <path fillRule="evenodd" d="M2.146 2.146a.5.5 0 0 0 0 .708l11 11a.5.5 0 0 0 .708-.708l-11-11a.5.5 0 0 0-.708 0Z" />
   </svg>
 );
 
 const MenuIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" className="bi bi-list" viewBox="0 0 16 16">
+  <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" className="bi bi-list" viewBox="0 0 16 16" aria-hidden="true">
     <path fillRule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z" />
   </svg>
 );
@@ -27,55 +27,64 @@ interface HamburgerProps {
 }
 
 const Hamburger = ({ isOpen, setIsOpen }: HamburgerProps) => {
-  const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handler = (event: MouseEvent) => {
-      if (isOpen && !menuRef.current?.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
+    if (!isOpen) return undefined;
+    // A click anywhere closes the menu, on it or off it, except on a link to another page. That leaves it open: each
+    // page draws its own header, so the new page arrives with a closed menu. Closing it here would paint the last
+    // page without the menu before the new page appears.
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element).closest?.('a');
+      if (link && headerRef.current?.contains(link) && link.getAttribute('aria-current') !== 'page') return;
+      setIsOpen(false);
     };
-    if (isOpen) {
-      window.addEventListener('click', handler as EventListener);
-    }
-    return () => window.removeEventListener('click', handler as EventListener);
-  }, [isOpen]);
-
-  const toggleMenuState = (e: React.MouseEvent | React.KeyboardEvent) => {
-    e.stopPropagation();
-    // A tap on a link to another page leaves the menu open: each page draws its own header, so the new page arrives
-    // with a closed menu. Closing it here would paint the last page without the menu before the new page appears.
-    const link = (e.target as Element).closest('a');
-    if (link && menuRef.current?.contains(link) && link.getAttribute('aria-current') !== 'page') {
-      return;
-    }
-    setIsOpen(!isOpen);
-  };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setIsOpen(false);
+      buttonRef.current?.focus();
+    };
+    // The open menu covers the page, so it closes when the keyboard moves on to something underneath it.
+    const onFocusIn = (event: FocusEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    window.addEventListener('click', onClick);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('focusin', onFocusIn);
+    return () => {
+      window.removeEventListener('click', onClick);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('focusin', onFocusIn);
+    };
+  }, [isOpen, setIsOpen]);
 
   return (
-    <div
-      ref={menuRef}
-      className="hamburger"
-      onClick={toggleMenuState}
-      onKeyUp={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.stopPropagation();
+    <header ref={headerRef} className="hamburger">
+      <p className="bio">Amie Kuttruff</p>
+      {/* The stylesheet stretches the button's tap area across the whole bar, so a tap on the name works too. */}
+      <button
+        ref={buttonRef}
+        type="button"
+        className="menu-button"
+        aria-label="Menu"
+        aria-expanded={isOpen}
+        aria-controls="site-menu"
+        onClick={(event) => {
+          // Kept from the window's listener above, which would close the menu again.
+          event.stopPropagation();
           setIsOpen(!isOpen);
-        }
-      }}
-      role="button"
-      tabIndex={0}
-    >
-      <h2 className="bio">Amie Kuttruff</h2>
-
-      {isOpen ? <CloseIcon /> : <MenuIcon />}
-      { isOpen ? (
-        <div className="menu">
+        }}
+      >
+        {isOpen ? <CloseIcon /> : <MenuIcon />}
+      </button>
+      {isOpen && (
+        <div id="site-menu" className="menu">
           <Routes routes={routes} />
           <SocialLinks socialLinks={socialLinks} />
         </div>
-      ) : null }
-    </div>
+      )}
+    </header>
   );
 };
 
@@ -87,8 +96,8 @@ const DesktopSidebar = () => (
   <div className="site-header">
     <header className="site-header-inner">
       <div className="site-title">
-        <h1 className="name"><Link to="/home">Amie Kuttruff</Link></h1>
-        <h2 className="bio">Software engineer, violinist, knitter.</h2>
+        <p className="name"><Link to="/home">Amie Kuttruff</Link></p>
+        <p className="bio">Software engineer, violinist, knitter.</p>
       </div>
       <div className="site-nav">
         <Routes routes={routes} />

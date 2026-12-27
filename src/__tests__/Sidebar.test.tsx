@@ -22,7 +22,7 @@ jest.mock('../components/sidebar/social-links', () => ({ socialLinks }: { social
 ));
 jest.mock('../data', () => ({
   routes: [{ link: '/work', title: 'Work' }],
-  socialLinks: [{ url: 'https://github.com', icon: <span>GitHub</span> }],
+  socialLinks: [{ url: 'https://github.com', label: 'GitHub', icon: <span>GitHub</span> }],
 }));
 
 /** Stands in for window.matchMedia at a given window width, and tells listeners when the width changes. */

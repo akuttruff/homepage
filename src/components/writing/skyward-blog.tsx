@@ -14,6 +14,7 @@ const textStyles = {
 
 const SkywardBlog = ({ skywardBlog }: SkywardBlogProps) => (
   <div className="resume">
+    <h1 className="visually-hidden">Migrating Skyward from AngularJS to React</h1>
     <figure style={{
       display: 'flex',
       flexDirection: 'column',

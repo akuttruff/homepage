@@ -4,7 +4,7 @@ import SocialLink from '../components/sidebar/social-link';
 
 describe('SocialLink', () => {
   it('renders a link with the correct href', () => {
-    const link = { url: 'https://github.com/user', icon: <span>GitHub</span> };
+    const link = { url: 'https://github.com/user', label: 'GitHub', icon: <span>GitHub</span> };
 
     render(<SocialLink link={link} />);
 
@@ -15,7 +15,7 @@ describe('SocialLink', () => {
 
   it('renders the provided icon element', () => {
     const githubIcon = <span className="icon-github">GitHub Icon</span>;
-    const link = { url: 'https://github.com/user', icon: githubIcon };
+    const link = { url: 'https://github.com/user', label: 'GitHub', icon: githubIcon };
 
     render(<SocialLink link={link} />);
 
@@ -23,7 +23,7 @@ describe('SocialLink', () => {
   });
 
   it('opens links in a new tab withnoopener noreferrer', () => {
-    const link = { url: 'https://twitter.com/user', icon: <span>Twitter</span> };
+    const link = { url: 'https://twitter.com/user', label: 'Twitter', icon: <span>Twitter</span> };
 
     render(<SocialLink link={link} />);
 
@@ -33,7 +33,7 @@ describe('SocialLink', () => {
   });
 
   it('applies the nav-item class to the list item', () => {
-    const link = { url: 'https://linkedin.com/user', icon: <span>LinkedIn</span> };
+    const link = { url: 'https://linkedin.com/user', label: 'LinkedIn', icon: <span>LinkedIn</span> };
 
     render(<SocialLink link={link} />);
 

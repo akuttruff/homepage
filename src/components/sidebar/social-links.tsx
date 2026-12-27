@@ -7,7 +7,7 @@ export interface SocialLinksType {
 }
 
 const SocialLinks = ({ socialLinks }: SocialLinksType) => (
-  <nav>
+  <nav aria-label="Profiles">
     <ul className="nav-list">
       {socialLinks.map((link, index) => <SocialLink link={link} key={index} />)}
     </ul>

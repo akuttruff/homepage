@@ -4,9 +4,9 @@ import SocialLinks from '../components/sidebar/social-links';
 
 describe('SocialLinks', () => {
   const mockSocialLinks = [
-    { url: 'https://github.com/user', icon: <span className="icon">GitHub</span> },
-    { url: 'https://twitter.com/user', icon: <span className="icon">Twitter</span> },
-    { url: 'https://linkedin.com/user', icon: <span className="icon">LinkedIn</span> },
+    { url: 'https://github.com/user', label: 'GitHub', icon: <span className="icon">GitHub</span> },
+    { url: 'https://twitter.com/user', label: 'Twitter', icon: <span className="icon">Twitter</span> },
+    { url: 'https://linkedin.com/user', label: 'LinkedIn', icon: <span className="icon">LinkedIn</span> },
   ];
 
   it('renders all social links in a nav element', () => {

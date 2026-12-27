@@ -7,7 +7,7 @@ interface SelectedProjectsProps {
 
 const SelectedProjects = ({ projects }: SelectedProjectsProps): React.JSX.Element => (
   <div>
-    <h1 className="resume-subhead">Selected Projects</h1>
+    <h2 className="resume-subhead">Selected Projects</h2>
     <div className="description selected-projects">
       <ul>
         {projects.map(({ title, url, stack, blurb }) => (

@@ -24,7 +24,6 @@
 * {
     font-family: 'Lato', sans-serif;
     font-weight: 300;
-    outline: 0
 }
 
 /* Remove tap highlight on mobile */
@@ -40,13 +39,45 @@ body {
 a {
     text-decoration: none;
     color: #2f78a8;
-    outline: 0;
 }
 
 /* Focus styles for accessibility (keyboard navigation only) */
-a:focus-visible {
+:focus-visible {
     outline: 2px solid #2f78a8;
     outline-offset: 2px;
+}
+
+/* Focus lands on the whole page after a link is followed, which needs no ring. */
+main:focus {
+    outline: none;
+}
+
+/* Text for screen readers only. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* The first stop for the Tab key, out of sight until it's reached. */
+.skip-link {
+    position: absolute;
+    top: 0.5em;
+    left: 0.5em;
+    z-index: 200;
+    padding: 0.6em 1em;
+    background: #fff;
+    border-radius: var(--photo-radius);
+    font-weight: 400;
+}
+
+.skip-link:not(:focus) {
+    transform: translateY(-200%);
 }
 
 .bi {
@@ -126,6 +157,27 @@ img {
     padding-left: 0.5em;
 }
 
+.menu-button {
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* The whole bar opens the menu, the name included. */
+.menu-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4.5em;
+    /* In the page's text size, the bar's own, rather than a button's smaller one. */
+    font-size: 1rem;
+}
+
 .menu {
     height: 100%;
     width: 100%;
@@ -141,7 +193,8 @@ img {
     display: flex;
     align-items: flex-end;
     flex-direction: column;
-    padding-top: 1em;
+    margin: 0;
+    padding: 1em 0 0;
 }
 
 .route {
@@ -234,6 +287,7 @@ img {
     letter-spacing: 1.5px;
     margin-left: -1em;
     margin-top: -1em;
+    margin-bottom: 0.67em;
     padding-top: 2em;
     padding-bottom: 0.3em;
 }
@@ -281,6 +335,8 @@ img {
 
 .job-role {
     display: flex;
+    margin: 0;
+    font-size: 1em;
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: 0.6em;
@@ -437,6 +493,7 @@ img {
     display: flex;
     align-items: center;
     gap: 0.5em;
+    margin: 0;
     font-weight: 400;
     font-size: 1.3em;
     letter-spacing: 1.1px;
@@ -778,13 +835,12 @@ img {
     color: #666;
 }
 
-/* The designer and publisher links in the credit line, in the link blue. */
+/* The designer and publisher links in the credit line, in the link blue, underlined so color alone doesn't mark them. */
 .knit-credit a {
     font-weight: 400;
-}
-
-.knit-credit a:hover, .knit-credit a:focus {
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
 }
 
 /* Every photo the same size, three to a row on any screen, cropped to one shape. */
@@ -891,6 +947,11 @@ img {
 .lightbox-close:hover, .lightbox-step:hover,
 .lightbox-close:focus-visible, .lightbox-step:focus-visible {
     opacity: 1;
+}
+
+/* White, to show on the dark backdrop. */
+.lightbox :focus-visible {
+    outline-color: #fff;
 }
 
 .lightbox-close {
@@ -1154,6 +1215,11 @@ img {
 }
 
 /* Talks on the Work page: the title a link in the name blue, the summary under it, the recording below. */
+.talk-heading {
+    margin: 0;
+    font-size: 1em;
+}
+
 .talk-entry .talk-title {
     display: block;
     color: #2f78a8;

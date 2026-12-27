@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 // Mock all dependencies before importing
 interface MockRoute {
@@ -23,7 +24,7 @@ jest.mock('../components/sidebar/social-links', () => ({ socialLinks }: { social
 ));
 jest.mock('../data', () => ({
   routes: [{ link: '/work', title: 'Work' }],
-  socialLinks: [{ url: 'https://github.com', icon: <span>GitHub</span> }],
+  socialLinks: [{ url: 'https://github.com', label: 'GitHub', icon: <span>GitHub</span> }],
 }));
 
 // Import the Sidebar component which contains Hamburger
@@ -41,8 +42,7 @@ describe('Sidebar (Hamburger mode)', () => {
 
   it('renders the hamburger menu button initially', () => {
     render(<Sidebar />);
-    // The hamburger component has role="button" on the div
-    expect(screen.getByRole('button')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Menu', expanded: false })).toBeInTheDocument();
   });
 
   it('displays the menu icon when closed', () => {
@@ -87,35 +87,42 @@ describe('Sidebar (Hamburger mode)', () => {
     expect(screen.queryByTestId('mock-routes')).not.toBeInTheDocument();
   });
 
-  it('handles Enter key press to toggle menu', () => {
+  it.each([['Enter', '{Enter}'], ['Space', ' ']])('opens and closes with %s', async (_name, key) => {
+    const user = userEvent.setup();
     render(<Sidebar />);
-    const button = screen.getByRole('button');
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Menu' })).toHaveFocus();
 
-    // Open with Enter
-    fireEvent.keyUp(button, { key: 'Enter', code: 'Enter' });
-
-    // The menu should now be open
+    await user.keyboard(key);
     expect(screen.getByTestId('mock-routes')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Menu', expanded: true })).toBeInTheDocument();
 
-    // Close with Enter
-    fireEvent.keyUp(button, { key: 'Enter', code: 'Enter' });
-
+    await user.keyboard(key);
     expect(screen.queryByTestId('mock-routes')).not.toBeInTheDocument();
   });
 
-  it('handles Space key press to toggle menu', () => {
+  it('closes on Escape and returns focus to the button', async () => {
+    const user = userEvent.setup();
     render(<Sidebar />);
-    const button = screen.getByRole('button');
+    await user.click(screen.getByRole('button'));
+    await user.tab();
+    expect(screen.getByText('Work')).toHaveFocus();
 
-    // Open with Space
-    fireEvent.keyUp(button, { key: ' ', code: 'Space' });
+    await user.keyboard('{Escape}');
+    expect(screen.queryByTestId('mock-routes')).not.toBeInTheDocument();
+    expect(screen.getByRole('button')).toHaveFocus();
+  });
 
-    // The menu should now be open
+  it('closes when the keyboard moves on to the page under it', async () => {
+    const user = userEvent.setup();
+    render(<><Sidebar /><a href="/below">Below</a></>);
+    await user.click(screen.getByRole('button'));
+    await user.tab();
+    await user.tab();
     expect(screen.getByTestId('mock-routes')).toBeInTheDocument();
 
-    // Close with Space
-    fireEvent.keyUp(button, { key: ' ', code: 'Space' });
-
+    await user.tab();
+    expect(screen.getByText('Below')).toHaveFocus();
     expect(screen.queryByTestId('mock-routes')).not.toBeInTheDocument();
   });
 
