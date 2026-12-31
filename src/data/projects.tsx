@@ -103,16 +103,13 @@ const projectDetails: ProjectDetailType[] = [
     summaryId: 'deep-research-summary',
     summary: (
       <>
-        minimal-mcp-deep-research is an MCP server that gives local models real web research. Its research tool takes
-        several search queries and runs them all at once through the Brave Search API, then reads the best pages
-        in parallel. It skips bot walls and empty pages, and cuts long ones down
-        to the passages that match. Everything it returns is wrapped as data, so instructions hidden in a page
-        can&apos;t steer the model. It refuses private network addresses and reads only what a site&apos;s
-        robots.txt allows. I secured it against
+        minimal-mcp-deep-research is a TypeScript MCP server that gives local LLMs real web research instead of
+        guesses from snippets. Its research tool runs up to five queries through the Brave Search API (or Tavily as a
+        fallback) and reads the best pages in parallel. It&apos;s hardened against
         {' '}
         <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener noreferrer">OWASP&apos;s Top 10 for LLM applications</a>
-        {' '}
-        and kept it to a single runtime dependency. Every LM Chat conversation can use it.
+        : results wrapped as data so hidden instructions can&apos;t steer the model, private addresses refused,
+        robots.txt honored, no crawling, only official search APIs, and a single runtime dependency — the MCP SDK.
       </>
     ),
   }, {
@@ -126,14 +123,17 @@ const projectDetails: ProjectDetailType[] = [
     summaryId: 'lm-chat-summary',
     summary: (
       <>
-        LM Chat talks to a local model running on a home computer from a phone. A Node process proxies the
-        user&apos;s conversation to the model server, which then streams the reply into SQLite as it arrives, so a
-        locked phone doesn&apos;t interrupt the conversation. Every message contains the user&apos;s reasoning
-        preferences, the MCP tool calls, and the model&apos;s token counts. It can optionally persist memories of the
-        user via
+        LM Chat runs a local LLM on your computer and lets you talk to it from your phone over Tailscale. One Node
+        process proxies each turn to your model server and streams the reply into SQLite as it arrives, so replies
+        keep going when the phone locks and everything syncs across devices. Each conversation can configure its own
+        reasoning levels, MCP tool calls appear as cards, and web research is built in via
+        {' '}
+        <a href="https://github.com/akuttruff/minimal-mcp-deep-research" target="_blank" rel="noopener noreferrer">minimal-mcp-deep-research</a>
+        . It can optionally persist memories of the user via
         {' '}
         <a href="https://github.com/akuttruff/lm-memory-mcp" target="_blank" rel="noopener noreferrer">lm-memory-mcp</a>
-        , which lives as a file that the model can read and edit.
+        , which lives as a file that the model can read and edit. The server listens only on localhost and the model
+        server&apos;s token never reaches the browser.
       </>
     ),
   }, {
