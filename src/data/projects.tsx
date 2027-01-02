@@ -103,9 +103,9 @@ const projectDetails: ProjectDetailType[] = [
     summaryId: 'deep-research-summary',
     summary: (
       <>
-        minimal-mcp-deep-research is a TypeScript MCP server that gives local LLMs real web research instead of
-        guesses from snippets. Its research tool runs up to five queries through the Brave Search API (or Tavily as a
-        fallback) and reads the best pages in parallel. It&apos;s hardened against
+        minimal-mcp-deep-research is a TypeScript MCP server that gives local LLMs real web research. It runs
+        up to five queries through the Brave Search API (or Tavily as a fallback) and reads the best pages in parallel.
+        It&apos;s hardened against
         {' '}
         <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener noreferrer">OWASP&apos;s Top 10 for LLM applications</a>
         : results wrapped as data so hidden instructions can&apos;t steer the model, private addresses refused,
