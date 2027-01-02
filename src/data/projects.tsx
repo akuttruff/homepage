@@ -129,11 +129,15 @@ const projectDetails: ProjectDetailType[] = [
         reasoning levels, MCP tool calls appear as cards, and web research is built in via
         {' '}
         <a href="https://github.com/akuttruff/minimal-mcp-deep-research" target="_blank" rel="noopener noreferrer">minimal-mcp-deep-research</a>
-        . It can optionally persist memories of the user via
+        . It can optionally remember things about you via
         {' '}
         <a href="https://github.com/akuttruff/lm-memory-mcp" target="_blank" rel="noopener noreferrer">lm-memory-mcp</a>
-        , which lives as a file that the model can read and edit. The server listens only on localhost and the model
-        server&apos;s token never reaches the browser.
+        , which keeps memories in a file on your computer that you and the model can both edit. It can also keep an
+        archive of typewritten pages via
+        {' '}
+        <a href="https://github.com/akuttruff/writing-mcp" target="_blank" rel="noopener noreferrer">writing-mcp</a>
+        , using a local vision model to transcribe photos of them so that a chat can search and quote your writing. The
+        server listens only on localhost and the model server&apos;s token never reaches the browser.
       </>
     ),
   }, {
